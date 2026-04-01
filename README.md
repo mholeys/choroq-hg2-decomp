@@ -6,15 +6,19 @@ Playstation 2 (PS2)
 
 | Game Version                | ELF           | Sha1                                     |
 |-----------------------------|---------------|------------------------------------------|
-| Road Trip Adventure (PAL)   | `SLES_513.56` |`7a8cb5daf4647f6857a28ec5a8a783e77e3adadd`|
+| Road Trip Adventure (PAL)   | `SLES_513.56` |`5f972ac1549c387638e91ff17869a60b86a091c2`|
 
 ## Possible future versions
 | Game Version                | ELF           | Sha1                                     |
 |-----------------------------|---------------|------------------------------------------|
-| Everywhere Road Trip (NTSC) | `` |                                          |
-| Choro Q HG 2 (NTSC-J)       | `` |                                          |
-| 쵸로Q HG 2 (PAL) (Korean)   | `` |                                          |
+| Choro Q HG 2 (NTSC-J)       | `SLPM_621.04` |                                          |
+| Everywhere Road Trip (NTSC) | `SLUS_203.98` |                                          |
+| 쵸로Q HG 2 (PAL) (Korean)     | `SLKA_150.08` |                                          |
 
+The disks for the other two Japanese releases:
+SLPM 62355 : Whole disk is identical to SLPM_621.04
+SLPM 62761 : Whole disk is identical to SLPM_621.04
+PS3 (PS2 classic (EU)) : Whole disk is identical to SLES_513.56
 
 ## State
 EU config for splat has been started (config/hg2.eur.yaml)
