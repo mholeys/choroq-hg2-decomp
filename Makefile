@@ -42,7 +42,7 @@ BUILD_DIR = build.$(VERSION)
 #			asm.$(VERSION)/sound asm.$(VERSION)/task asm.$(VERSION)/unused \
 #			asm.$(VERSION)/utils \
 #			#asm.$(VERSION)/lib
-ASM_DIRS := $(shell find asm.$(VERSION)/ -type d)
+ASM_DIRS := $(shell find asm.$(VERSION)/ -type d -not -path "*/nonmatchings/*")
 $(warning "$(ASM_DIRS)")
 
 BIN_DIRS  = $(shell find assets/ -type d)
@@ -50,9 +50,11 @@ BIN_DIRS  += $(shell find assets.$(VERSION)/ -type d)
 
 SRC_DIR   = src.$(VERSION)
 
-SRC_DIRS  = $(SRC_DIR) \
-            $(SRC_DIR)/data \
-            $(SRC_DIR)/bss \
+SRC_DIRS  = $(shell find $(SRC_DIR) -type d)
+            #$(SRC_DIR) \
+            #$(SRC_DIR)/data \
+            #$(SRC_DIR)/bss \
+
 			
 
 TOOLS_DIR = tools
@@ -63,16 +65,16 @@ ORIGINAL_ROM := $(SERIAL).rom
 
 ##########################################
 # Flags
-OPT_FLAGS      = -O2
-LOOP_UNROLL    =
-MIPSISET       = -march=5900 -32
+OPT_FLAGS      := -O2 -g3 -x c
+LOOP_UNROLL    :=
+MIPSISET       := -mabi=eabi -mno-abicalls -mlong32 -fno-builtin-printf
 
-INCLUDE_CFLAGS = -I . -I $(INCLUDE_DIR) -I assets -I src.$(VERSION)
+INCLUDE_GCCFLAGS =  -I ${INCLUDE_DIR}/ -I assets -I src.$(VERSION)
 
-ASFLAGS        = -EL -march=5900 -mabi=eabi -Iinclude
-DVPASMFLAGS    = -EL -march=5900 -mabi=eabi -Iinclude
+GCCFLAGS       =  $(MIPSISET) $(OPT_FLAGS) $(INCLUDE_GCCFLAGS)
+ASFLAGS        = -EL -march=5900 -I include
+DVPASMFLAGS    = -EL -march=5900 -I include
 OBJCOPYFLAGS   = -O binary 
-
 
 
 ###########################################
@@ -85,8 +87,12 @@ SPLAT = "$(PYTHON) -m splat"
 SHA1SUM = sha1sum
 
 CROSS        = mips-linux-gnu-
-EE           = $(SDK_DIR)/ee-
-PS2EE        = $(PS2DEV)/ee/bin/ee-
+EE           = tools/toolchain/ee-gcc29/bin/ee-
+PS2EE        = $(PS2DEV)/ee/bin/mips64r5900el-ps2-elf-
+DECOMPALS    = tools/decompals/mips-ps2-decompals-
+#DECOMPME     = tools/ee-gcc2.9-991111a/bin/ee-
+DECOMPME     = tools/ee-gcc2.96/bin/ee-
+PRODG        = tools/ee-gcc2.95.3/ee/gcc/bin/ee-
 
 # AS        = $(CROSS)as
 # AS        = mips-linux-gnu-as
@@ -98,14 +104,15 @@ PS2EE        = $(PS2DEV)/ee/bin/ee-
 # DVPASM    = $(EE)dvp-as
 
 
-AS       = $(CROSS)as
-CPP      = $(CROSS)cpp
-LD       = $(CROSS)ld
-OBJCOPY  = $(CROSS)objcopy
-GCC      = $(CROSS)gcc
+AS       = $(DECOMPALS)as
+CPP      = $(PS2EE)cpp
+GPP      = $(DECOMPME)gcc -x c++
+LD       = $(PS2EE)ld
+OBJCOPY  = $(PS2EE)objcopy
+GCC      = $(DECOMPME)gcc -x c
 XGCC     = $(CROSS)gcc
 
-STRIP    = $(CROSS)strip
+STRIP    = $(PS2EE)strip
 
 DVPASM   = $(AS)
 
@@ -127,6 +134,7 @@ DVPASM   = $(AS)
 S_FILES         = $(foreach dir,$(ASM_DIRS),$(wildcard $(dir)/*.s))
 DSM_FILES         = $(foreach dir,$(ASM_DIRS),$(wildcard $(dir)/*.dsm))
 C_FILES         = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c))
+CPP_FILES        = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.cpp))
 # H_FILES       = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES       = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -138,10 +146,11 @@ $(warning "C_FILES $(C_FILES)")
 O_FILES := $(foreach file,$(S_FILES),$(BUILD_DIR)/$(file).o) \
 		   $(foreach file,$(DSM_FILES),$(BUILD_DIR)/$(file).o) \
            $(foreach file,$(C_FILES),$(BUILD_DIR)/$(file).o) \
+           $(foreach file,$(CPP_FILES),$(BUILD_DIR)/$(file).o) \
            #$(foreach file,$(BIN_FILES),$(BUILD_DIR)/$(file).o)
 		   
 $(warning "$(O_FILES)")
-OBJ_TEST = $(shell grep -E 'build.+\.o' build.eur/SLES_513.56.ld -o)
+OBJ_TEST = $(shell grep -E 'build.+\.o' build.eur/$(SERIAL).ld -o)
 $(warning "VS $(OBJ_TEST)")
 
 # Fixes .s.o into .o only, which is required by .ld created from splat
@@ -152,7 +161,7 @@ $(warning "VS $(OBJ_TEST)")
 
 
 LD_SCRIPT      = $(SERIAL).ld
-LDFLAGS_PLAT   = -EL
+LDFLAGS_PLAT   = -EL -melf32lr5900
 LDFLAGS        = $(LDFLAGS_PLAT) \
 				 -T $(CONFIG_DIR)/undefined_syms_auto.txt \
 				 -T $(CONFIG_DIR)/undefined_funcs_auto.txt \
@@ -205,10 +214,17 @@ $(BUILD_DIR)/%.dsm.o: %.dsm
 	@$(DVPASM) $(DVPASMFLAGS) $< -o $@ > $*.lst
 	# $(AS) $(ASFLAGS) -o $@ $<
 
+$(BUILD_DIR)/$(SRC_DIR)/%.c.o: $(SRC_DIR)/%.c
+	@$(GCC) -I include $(GCCFLAGS) -c -o $@ $<
+	@$(STRIP) -o $@ $@ -N dummy-symbol-name
+	
+$(BUILD_DIR)/$(SRC_DIR)/%.cpp.o: $(SRC_DIR)/%.cpp
+	@$(GPP) -I include $(GCCFLAGS) -c -o $@ $<
+	@$(STRIP) -o $@ $@ -N dummy-symbol-name
 $(BUILD_DIR)/%.s.o: %.s
 	@printf "$@ as $<\n"
 	@$(AS) $(ASFLAGS) -o $@ $<
-	#$(STRIP) -o $@ $@
+	#@$(STRIP) -o $@ $@ -N dummy-symbol-name
 
 $(BUILD_DIR)/%.bin.o: %.bin
 	@printf "$@ ld $<\n"

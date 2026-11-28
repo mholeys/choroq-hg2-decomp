@@ -1,0 +1,96 @@
+#pragma once
+
+#include "common.h"
+#include "data/types.h"
+
+struct GroundColliderData {
+	uint8_t slip; // More = More slippy
+	uint8_t particle; // which dust particle to draw, 3 is none/broken
+	uint8_t lighting; // (Maybe) 1 = shaded
+	uint8_t bitmask; // (Maybe) AFAIK 128 means above, also used for water
+};
+typedef struct GroundColliderData GroundColliderData;
+
+struct Car {
+	float rotationMatrix[4][3]; // not quite a matrix, uses next 4 floats, which get manually over written probably for drawing code on VU1
+	float drawingPosition[4]; // Used to store the position of the car, (local to region) where to draw, probably used in VU1 code
+
+	Matrix m0x40;
+	char unknown0x80[16];
+	Vector4 regionPosition;
+	int position[4];
+	Matrix m0xb0;
+	Vector4 velocity;
+	Vector4 unknown_0x100;
+	Vector4 collisionCenter;
+	Vector4 collision0;
+	Vector4 collision1;
+	Vector4 collision2;
+	Vector4 collision3;
+	Vector4 collision4;
+	Vector4 collision5;
+	CarPartConfig* p_PartConfig;
+	CarBodyConfig* p_BodyConfig;
+	CarBodyConfig BodyConfig;
+	uint32_t unknown0x194;
+	uint16_t flags;
+	uint8_t unknown0x19a;
+	uint8_t unknown0x19b;
+	// Raycast results? holds friction and ground info
+	GroundColliderData groundType0; // 
+	GroundColliderData groundType1; // RL
+	GroundColliderData groundType2; // RR
+	GroundColliderData groundType3; // FL
+	GroundColliderData groundType4; // FR
+	GroundColliderData groundType5; // BL
+	GroundColliderData groundType6; // BR
+	
+	char unknown_01b8[8];
+
+	int unknown_0x1c0;
+	int unknown_0x1c4;
+	int unknown_0x1c8;
+
+	uint16_t wheelAngles;
+	uint16_t wheelAngles1;
+	uint16_t RPM;
+	uint16_t unknown_0x1d2;
+	uint16_t FacingAngle;
+	uint16_t pad0x1d6;
+	uint16_t LSPD;
+	uint16_t pad0x1da;
+	int BodyTilt0;
+	int BodyTilt1;
+	int BodyTilt2;
+	int BodyTilt3;
+	int BodyTilt4;
+	int BodyTilt5;
+
+	char unknown_01f4[10];
+	
+	uint8_t unknown_0x1fe;
+	uint8_t currentGear;
+	int8_t brakingData[20];
+	uint32_t enginePowerData;
+	uint32_t weight;
+
+	char unknown_0x21c[16];
+
+	uint16_t gears[8];
+
+	uint16_t fuel;
+	uint16_t fuelConsumeRate;
+	uint16_t steeringStrength;
+	uint16_t wingUpDown; // 1, 0, 0xFF
+	uint8_t hornSoundEffect;
+	uint8_t unknown_0x246;
+	uint16_t racePosition;
+	uint16_t wongWayTimer;
+	uint16_t raceProgressA;
+	uint16_t raceProgressB;
+
+	uint8_t unknown_0x24c[36];
+};
+typedef struct Car Car;
+
+extern Car g_cars[24];
