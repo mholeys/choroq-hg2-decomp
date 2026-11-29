@@ -24,7 +24,6 @@ INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", FUN_00204d40);
 // }
 
 
-// Matching
 void TaskStackInit() {
 	int i = TASK_STACK_SIZE;
 	Task* p_task = g_TaskStack;
@@ -36,7 +35,6 @@ void TaskStackInit() {
 	} while (i > -1);
 }
 
-// Matching
 Task* AddGameTask(Task* parent, TaskFunc function, uint32_t parameter) {
 	Task* parentTaskSub;
 	Task* temp_2_2;
@@ -60,7 +58,7 @@ Task* AddGameTask(Task* parent, TaskFunc function, uint32_t parameter) {
 			p_freeTask->nextTask = NULL;
 			p_freeTask->deconstructor = NULL;
 			p_freeTask->working_2 = 0;
-			*(uint16_t*) &p_freeTask->unknown0x2 = 0;
+			p_freeTask->unknown0x2 = 0;
 			p_freeTask->working_3 = 0;
 			p_freeTask->working_4 = 0;
 			p_freeTask->parent = parent;
@@ -92,9 +90,6 @@ Task* AddGameTask(Task* parent, TaskFunc function, uint32_t parameter) {
 	return NULL;
 }
 
-
-// INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", ChangeTaskFunction);
-// Matching
 void ChangeTaskFunction(Task* task, TaskFunc function, uint32_t parameter) {
 	task->p_taskFn = function;
 	task->inuse = 1;
@@ -111,9 +106,6 @@ void ChangeTaskFunction(Task* task, TaskFunc function, uint32_t parameter) {
 	task->working_4 = 0;
 }
 
-
-// INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", RemoveChildGameTask);
-// Matching
 void RemoveChildGameTask(Task* task) {
 	Task* p_child;
     Task* p_newPos;
@@ -144,8 +136,6 @@ void RemoveChildGameTask(Task* task) {
     }
 }
 
-// INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", RemoveGameTask);
-// Matching
 void RemoveGameTask(Task* task) {
 	Task* p_task0 = NULL;
 	Task* p_task1 = NULL;
@@ -200,62 +190,62 @@ void RemoveGameTask(Task* task) {
 	}
 }
 
-
-//INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", PauseTask);
-// Matching
 // Is this "Pause" e.g bit 1 is enabled, bit 2 is != 1 so do not run, but also != 0 so not free?
 void PauseTask(Task* task) {
 	task->inuse = task->inuse | 2;
 }
 
+void PauseSubTasks(Task* parent) {
+    Task* substack;
+    Task* nextTask;
+    Task* currentTask;
 
-INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", PauseSubTasks);
-// void PauseSubtasks(Task* task) {
-// 	Task* p_subtask = task->subTaskStack;
-// 	while (p_subtask != NULL) {
-// 		p_subtask->inuse |= 2;
-// 		p_subtask = p_subtask->nextTask;
-// 	}
-// }
+    substack = parent->subTaskStack;
+    if (substack != NULL) {
+        currentTask = substack;
+        do {
+            nextTask = currentTask->nextTask;
+            currentTask->inuse |= 2;
+            currentTask = nextTask;
+        } while (nextTask != NULL);
+    }
+}
 
+void unPauseSubtasks(Task* task) {
+	Task* p_subtask;
+    Task* p_next;
+    if (task->subTaskStack != NULL) {
+        p_subtask = task->subTaskStack;
+        do {
+            if (p_subtask->inuse & 2) {
+    			// Unsets bit 2, keeping all other bits
+    			p_subtask->inuse &= 0xfd;
+    		}
+            p_next = p_subtask->nextTask;
+            p_subtask = p_next;
+        } while (p_next != NULL);
+    }
+}
 
-INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", unPauseSubtasks);
-// void unPauseSubtasks(Task* task) {
-// 	Task* p_subtask;
+void unPauseAllTasks(void) {
+    Task* task;
+    int i;
+    task = g_TaskStack;
+    for (i = 0x2F; i != -1; i--) {
+        if (task->inuse & 2) {
+            task->inuse &= 0xFD;
+        }
+        task++;
+    }
+}
 
-// 	for (p_subtask = task->subTaskStack; p_subtask != NULL; p_subtask = p_subtask->nextTask) {
-// 		if ((p_subtask->inuse & 2U) != 0) {
-// 			// Unsets bit 2, keeping all other bits
-// 			p_subtask->inuse = p_subtask->inuse & 0xfd;
-// 		}
-// 	}
-// }
-
-
-INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", unPauseAllTasks);
-// void unPauseAllTasks() {
-// 	Task* task;
-// 	int i = TASK_STACK_SIZE;
-
-// 	// Go through all tasks in memory and mark all of them as unpaused
-// 	task = g_TaskStack;
-// 	do {
-// 		if ((task->inuse & 2U) != 0) {
-// 			task->inuse = task->inuse & 0xfd;
-// 		}
-// 		i--;
-// 		task = task + 1;
-// 	} while (i != -1);
-// 	return;
-// }
-
-// INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", ProcessTaskStack);
 void ProcessTaskStack(Task* task, GameState* gState) {
 	// This is the meat of the task system, this is where all functions are called
 	// inuse being 1 means in use, 2 used to pause task, other values may occur
 
 	while (1) {
-		if (0) { while (1); } // This makes it match
+		// This was probably if (DEBUG) { while (1); }
+		if (0) { while (1); }
 
 		if (task->inuse == 1) {
 			// Directly call this task's functions
@@ -271,8 +261,6 @@ void ProcessTaskStack(Task* task, GameState* gState) {
 	}
 }
 
-// INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", taskEndStack_related_00205358);
-// Matching
 void taskEndStack_related_00205358(Task* task) {
 	Task* p_subtask;
 	if (task->deconstructor != NULL) {
@@ -293,8 +281,6 @@ void taskEndStack_related_00205358(Task* task) {
 }
 
 INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", task_RootGame);
-
-// INCLUDE_ASM("asm.eur/nonmatchings/taskman/taskman", task_SetupRootGame);
 
 void task_SetupRootGame(Task *task, GameState *gState) {
     AddGameTask(task, &task_DataLoading, NULL);

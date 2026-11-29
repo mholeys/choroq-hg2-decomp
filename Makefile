@@ -65,7 +65,7 @@ ORIGINAL_ROM := $(SERIAL).rom
 
 ##########################################
 # Flags
-OPT_FLAGS      := -O2 -g3 -x c
+OPT_FLAGS      := -O2 -g3 -x c -fshort-enums
 LOOP_UNROLL    :=
 MIPSISET       := -mabi=eabi -mno-abicalls -mlong32 -fno-builtin-printf
 
