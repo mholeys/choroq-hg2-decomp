@@ -14,3 +14,18 @@ build
 
 SLES_513.56
 SLES_513.56.rom
+build.eur/SLES_513.56-rebuilt
+build.eur/SLES_513.56-rebuilt.map
+build.eur/SLES_513.56.ld
+build.eur/src.eur/data/race.asmproc.d
+build.eur/src.eur/drawing/set_cnt_dma_tag_length.c.o
+build.eur/src.eur/drawing/transfer_to_gs_via_dmach2.asmproc.d
+build.eur/src.eur/drawing/transfer_to_gs_via_dmach2.c.o
+build.eur/src.eur/logic/action/ai_paths.asmproc.d
+build.eur/src.eur/logic/action/ai_paths.c.o
+build.eur/src.eur/logic/objects/a01.c.o
+build.eur/src.eur/logic/textures/c07_textures.c.o
+build.eur/src.eur/taskman/taskman.asmproc.d
+build.eur/src.eur/taskman/taskman.c.o
+build.eur/src.eur/winman/winman.asmproc.d
+build.eur/src.eur/winman/winman.c.o

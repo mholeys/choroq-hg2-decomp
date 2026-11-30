@@ -47,7 +47,11 @@ struct PlayerData {
 	uint64_t diaglogeFlags;
 	uint64_t raceFlags;
 	uint32_t coinsCollected[4]; // 1 is visible, 0 is collected
-	uint32_t racerBeatenFlags[16];
+	uint32_t unknown_x554;
+	uint64_t racerBeatenFlags[7];
+	uint8_t unknown_x590;
+    uint8_t unknown_x591;
+    uint8_t unknown_x592;
 	uint32_t unknown_x598[4];
 	Email emails[132];
 	char name[10];

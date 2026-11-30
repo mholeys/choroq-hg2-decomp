@@ -1,12 +1,16 @@
 #include "common.h"
 
+#include "winman/winman.h"
+
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawWindow);
 
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_drawTextInWindow);
 
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_InitCornerBoxRect);
 
-INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawCurrentWindow);
+int winman_DrawCurrentWindow(Window *window, GameState *gState) {
+    return winman_DrawWindow(window, gState, 0);
+}
 
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_CreateWindow);
 

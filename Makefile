@@ -43,7 +43,7 @@ BUILD_DIR = build.$(VERSION)
 #			asm.$(VERSION)/utils \
 #			#asm.$(VERSION)/lib
 ASM_DIRS := $(shell find asm.$(VERSION)/ -type d -not -path "*/nonmatchings/*")
-$(warning "$(ASM_DIRS)")
+# $(warning "$(ASM_DIRS)")
 
 BIN_DIRS  = $(shell find assets/ -type d)
 BIN_DIRS  += $(shell find assets.$(VERSION)/ -type d)
@@ -65,7 +65,7 @@ ORIGINAL_ROM := $(SERIAL).rom
 
 ##########################################
 # Flags
-OPT_FLAGS      := -O2 -g3 -x c -fshort-enums
+OPT_FLAGS      := -O2 -g3 	
 LOOP_UNROLL    :=
 MIPSISET       := -mabi=eabi -mno-abicalls -mlong32 -fno-builtin-printf
 
@@ -138,10 +138,10 @@ CPP_FILES        = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.cpp))
 # H_FILES       = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES       = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
-$(warning "S_FILES $(S_FILES)")
-$(warning "DSM_FILES $(DSM_FILES)")
-$(warning "C_FILES $(C_FILES)")
-#$(warning "BIN_FILES $(BIN_FILES)")
+# $(warning "S_FILES $(S_FILES)")
+# $(warning "DSM_FILES $(DSM_FILES)")
+# $(warning "C_FILES $(C_FILES)")
+# $(warning "BIN_FILES $(BIN_FILES)")
 
 O_FILES := $(foreach file,$(S_FILES),$(BUILD_DIR)/$(file).o) \
 		   $(foreach file,$(DSM_FILES),$(BUILD_DIR)/$(file).o) \
@@ -149,9 +149,9 @@ O_FILES := $(foreach file,$(S_FILES),$(BUILD_DIR)/$(file).o) \
            $(foreach file,$(CPP_FILES),$(BUILD_DIR)/$(file).o) \
            #$(foreach file,$(BIN_FILES),$(BUILD_DIR)/$(file).o)
 		   
-$(warning "$(O_FILES)")
+# $(warning "$(O_FILES)")
 OBJ_TEST = $(shell grep -E 'build.+\.o' build.eur/$(SERIAL).ld -o)
-$(warning "VS $(OBJ_TEST)")
+# $(warning "VS $(OBJ_TEST)")
 
 # Fixes .s.o into .o only, which is required by .ld created from splat
 #O_FILES := $(patsubst %.s.o, %.o, $(O_FILES))
@@ -171,7 +171,7 @@ LDFLAGS        = $(LDFLAGS_PLAT) \
 				 
 LDFLAGS       += -Map $(TARGET).map
 
-$(warning "LD flags $(LDFLAGS)")
+# $(warning "LD flags $(LDFLAGS)")
 
 # -T undefined_syms.$(VERSION).txt
 
@@ -185,7 +185,7 @@ dirs:
 	$(foreach dir,$(BIN_DIRS) $(ASM_DIRS) $(SRC_DIRS),$(shell mkdir -p $(BUILD_DIR)/$(dir)))
 
 verify: $(TARGET)
-	@diff $(SERIAL).rom $(TARGET)
+	@diff $(SERIAL).rom $(TARGET) && echo "Build matches" || (echo "Build does not match")
 	
 extract:
 	$(PYTHON) -m splat split config/hg2.$(VERSION).yaml

@@ -4662,3 +4662,7 @@ D_00357EF0 = 0x00357EF0; // type:asciz
 // 
 // currency_name = 0x018283a8; // type:asciz size:4
 // player2_name = 0x018289f0;  // type:asciz size:12
+
+
+
+AiDrivingPaths = 0x002DBA28; // type:s32 size:32
