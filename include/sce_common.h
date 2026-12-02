@@ -104,3 +104,10 @@ typedef struct {
              u_int       p7[4];                  /* pad */
     volatile void        *sadr;  u_int   p8[3];  /* spr address */
 } sceDmaChan;
+
+
+typedef int		qword[4] 	__attribute__ ((aligned(16)));
+typedef int		sceVu0IVECTOR[4] __attribute__((aligned (16)));
+typedef float		sceVu0FVECTOR[4] __attribute__((aligned (16)));
+typedef float		sceVu0FMATRIX[4][4] __attribute__((aligned (16)));
+

@@ -65,9 +65,9 @@ ORIGINAL_ROM := $(SERIAL).rom
 
 ##########################################
 # Flags
-OPT_FLAGS      := -O2 -g3 	
+OPT_FLAGS      := -O2 -g3 -G8
 LOOP_UNROLL    :=
-MIPSISET       := -mabi=eabi -mno-abicalls -mlong32 -fno-builtin-printf
+MIPSISET       := -fno-builtin-printf 
 
 INCLUDE_GCCFLAGS =  -I ${INCLUDE_DIR}/ -I assets -I src.$(VERSION)
 
@@ -109,7 +109,7 @@ CPP      = $(PS2EE)cpp
 GPP      = $(DECOMPME)gcc -x c++
 LD       = $(PS2EE)ld
 OBJCOPY  = $(PS2EE)objcopy
-GCC      = $(DECOMPME)gcc -x c
+GCC      = $(DECOMPME)gcc -B tools/ee-gcc2.9-991111-01/ee/bin/as
 XGCC     = $(CROSS)gcc
 
 STRIP    = $(PS2EE)strip

@@ -22,8 +22,8 @@ struct Task {
 	struct Task* subTaskStack;
 	struct Task* nextTask;
 	struct Task* parent;
-	undefined4 parameter;
-	undefined4 working_0;
+	int parameter;
+	int working_0;
 	undefined1 working_1;
 	undefined1 working_2;
 	undefined1 working_3;

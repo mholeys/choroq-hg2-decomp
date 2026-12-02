@@ -49,7 +49,7 @@ options:
   data_string_guesser_level: 2
   
   migrate_rodata_to_functions: False
-
+  use_gp_rel_macro_nonmatching: False
   # for objdiff
   # make_full_disasm_for_code: True
   
@@ -244,19 +244,19 @@ segments:
       - [0x00041ab8, asm, logic/textures/212_textures]  # Handle_212Textures_00241ab8
       - [0x00041ba8, asm, logic/textures/222_textures]  # Handle_222Textures_00241ba8
       - [0x00041c98, asm, logic/textures/232_textures]  # Handle_232Textures_00241c98
-      - [0x00041d88, asm, logic/world/ufo_task]  # task_UfoTask_00241d88
-      - [0x00042258, asm, logic/world/peach_town_peach_task]  # task_PeachTownFallingPeachTask_00242258
-      - [0x00042740, asm, logic/world/moneybox_task]  # CheckDistanceBetween_or_CheckWithin_00242740
-      - [0x00042e40, asm, logic/handler]  # Handle_regionObjects_as_course_00242e40
+      - [0x00041d88, c, logic/world/tasks]  # task_UfoTask_00241d88
+      # - [0x00042258, asm, logic/world/peach_town_peach_task]  # task_PeachTownFallingPeachTask_00242258
+      # - [0x00042740, asm, logic/world/moneybox_task]  # CheckDistanceBetween_or_CheckWithin_00242740
+      # - [0x00042e40, asm, logic/handler]  # Handle_regionObjects_as_course_00242e40
       # - [0x00042ff0, asm, logic/]  # HandleCourseActions_TextureAndObjects_00242ff0
       - [0x000431e8, asm, logic/textures/c03_textures]  # HandleC03_Textures_002431e8
       - [0x000432c0, asm, logic/textures/c04_textures]  # HandleC04_002432c0
-      - [0x00043398, asm, logic/textures/c07_textures]  # HandleC07_00243398
+      - [0x00043398, c, logic/textures/c07_textures]  # HandleC07_00243398
       - [0x000433a0, asm, logic/textures/a02_textures]  # HandleA02_HighwayRace_002433a0
       - [0x00043478, asm, logic/textures/220_bridge_textures]  # Handle_220BridgeTextures_00243478
       - [0x00043550, asm, logic/textures/221_textures]  # Handle_211Textures_00243550
       # - [0x00043628, asm, logic/textures/211]  # Handle_221Textures_00243628
-      - [0x00043700, asm, logic/objects/a01]  # HandleA01_SlidingDoorRace_00243700
+      - [0x00043700, c, logic/objects/a01]  # HandleA01_SlidingDoorRace_00243700
       - [0x00043708, asm, logic/objects/coin]  # HandleCoinCollision_00243708
       # - [0x00043898, asm, logic/]  # HandleCoinDrawing_local_maybe_00243898
       # - [0x000439f0, asm, logic/]  # HandleCoinDrawing_002439f0
@@ -439,7 +439,7 @@ segments:
       - [0x00060f98, asm, logic/action/a12_which_way_race] # a12_setup_fun_00260f98
       - [0x000614f8, asm, logic/action/a10_tunnel_race] # a10_setup_fun_002614f8
       - [0x00062048, asm, logic/action/a00_treasure_hunting_maze] # a00_setup_fun_00262048
-      - [0x00062588, asm, logic/action/ai_paths] # getAiPath_00262588
+      - [0x00062588, c, logic/action/ai_paths] # getAiPath_00262588
       - [0x000625c0, asm, logic/action/a03_rock_climbing] # a03_setup_fun_002625c0
       - [0x000628e8, asm, logic/action/a02] # FUN_002628e8
       - [0x00063040, asm, logic/action/a04] # FUN_00263040
@@ -751,7 +751,7 @@ segments:
       
       - [0x00101410, rodata, data/inventory]
 
-      - [0x001014a0, rodata, logic/world/ufo_task]
+      - [0x001014a0, rodata, logic/world/tasks]
       - [0x001015f0, rodata, world/hud]
       
       # this whole block might be car parts/names/desc

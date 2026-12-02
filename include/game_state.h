@@ -37,7 +37,7 @@ typedef struct {
 struct GameState {
 	uint64_t frameCount;
 	bool interlacedFrameSelect;
-	uint16_t halfOffset;
+	uint16_t halfOffset;// __attribute__((packed));;
 	bool debugOverlay;
 	uint8_t scePadMode_ID_port0;
 	uint8_t scePadMode_ID_port1;
