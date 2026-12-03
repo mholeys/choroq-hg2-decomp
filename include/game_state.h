@@ -36,9 +36,10 @@ typedef struct {
 
 struct GameState {
 	uint64_t frameCount;
-	bool interlacedFrameSelect;
-	uint16_t halfOffset;// __attribute__((packed));;
-	bool debugOverlay;
+    uint32_t frameConf;
+	// bool interlacedFrameSelect;
+	// uint16_t halfOffset;
+	// bool debugOverlay;
 	uint8_t scePadMode_ID_port0;
 	uint8_t scePadMode_ID_port1;
 	uint8_t collision_unknown;
@@ -51,7 +52,7 @@ struct GameState {
 	uint8_t shopReturnIndex; // Places you outside this number when you leave shop. Shop usually sets this
 	uint8_t shopState; // if not FF then it teleports you to PollePolle Papya
 	uint8_t townIndex; // MyCity being 0. Updates via shop or warp. Also used for course index? 
-	// undefined4 unknown_value0003; // probably padding?
+	undefined4 unknown_value0003; // probably padding?
 	uint32_t flags; // has 4 in it, 0x400000 is door related
 	// These: are now just "flags"
 	// uint8_t playerMovementLock; // 4 == drive forward out of shop, 0x10 shows Q rally hud?

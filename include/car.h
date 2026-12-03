@@ -15,20 +15,20 @@ struct Car {
 	float rotationMatrix[4][3]; // not quite a matrix, uses next 4 floats, which get manually over written probably for drawing code on VU1
 	float drawingPosition[4]; // Used to store the position of the car, (local to region) where to draw, probably used in VU1 code
 
-	Matrix m0x40;
+	sceVu0FMATRIX m0x40;
 	char unknown0x80[16];
-	Vector4 regionPosition;
+	sceVu0FVECTOR regionPosition;
 	int position[4];
-	Matrix m0xb0;
-	Vector4 velocity;
-	Vector4 unknown_0x100;
-	Vector4 collisionCenter;
-	Vector4 collision0;
-	Vector4 collision1;
-	Vector4 collision2;
-	Vector4 collision3;
-	Vector4 collision4;
-	Vector4 collision5;
+	sceVu0FMATRIX m0xb0;
+	sceVu0FVECTOR velocity;
+	sceVu0FVECTOR unknown_0x100;
+	sceVu0FVECTOR collisionCenter;
+	sceVu0FVECTOR collision0;
+	sceVu0FVECTOR collision1;
+	sceVu0FVECTOR collision2;
+	sceVu0FVECTOR collision3;
+	sceVu0FVECTOR collision4;
+	sceVu0FVECTOR collision5;
 	CarPartConfig* p_PartConfig;
 	CarBodyConfig* p_BodyConfig;
 	CarBodyConfig BodyConfig;
@@ -93,4 +93,4 @@ struct Car {
 };
 typedef struct Car Car;
 
-extern Car g_cars[24];
+extern Car g_Cars[24];

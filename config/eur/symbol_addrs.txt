@@ -533,7 +533,7 @@ FUN_00226630 = 0x00226630; // type:func
 SetupLightingMatrix_00226718 = 0x00226718; // type:func
 FUN_00226910 = 0x00226910; // type:func
 FUN_00226fe0 = 0x00226fe0; // type:func
-FUN_00227108 = 0x00227108; // type:func
+GetShadowAngleMatrix = 0x00227108; // type:func
 FUN_00227128 = 0x00227128; // type:func
 FUN_002271d0 = 0x002271d0; // type:func
 FUN_00227220 = 0x00227220; // type:func
@@ -4666,3 +4666,37 @@ D_00357EF0 = 0x00357EF0; // type:asciz
 
 
 AiDrivingPaths = 0x002DBA28; // type:s32 size:32
+
+
+ufoPosition =  0x002a8260; // type:f32 size:4
+
+GemBlackOpalPosition = 0x002c6330; // type:f32 size:4
+FlowerPosition = 0x002c6340; // type:f32 size:4
+GemRedRubyPosition = 0x002c6350; // type:f32 size:4
+LightHouseCastPosition = 0x002c6360; // type:f32 size:4
+FountainPenPosition = 0x002c6370; // type:f32 size:4
+GemBlueSapphirePosition = 0x002c6380; // type:f32 size:4
+UFO_DrawTint = 0x002c6390; // type:f32 size:4
+UFO_DrawVec =  0x002c63a0; // type:f32 size:4
+GemYellowTopazPosition = 0x002c63b0; // type:f32 size:4
+GemGreenEmeraldPosition = 0x002c63c0; // type:f32 size:4
+WindmillPositions = 0x002c63d0; // type:f32 size:88
+
+// Q Rally
+QRallyTownOrder = 0x002a81e0; // type:s8 size:6
+
+
+// Shadow
+shadowMatrixShop = 0x002a3d60; // type:f32 size:16
+shadowMatrixObj = 0x002a3dc0; // type:f32 size:16
+
+
+ufoYChangeF = 0x003D5B94; // type:f32
+ufoZBoundry = 0x003D5B98; // type:f32
+ufoZChange = 0x003D5B9C; // type:f32
+ufoPi = 0x003D5BA0; // type:f32
+ufoMoveX1 = 0x003D5BA4; // type:f32
+ufoMoveX2 = 0x003D5BA8; // type:f32
+ufoMoveZ1 = 0x003D5BAC; // type:f32
+ufoMoveZ2 = 0x003D5BB0; // type:f32
+ufoY = 0x003D5BB4; // type:f32

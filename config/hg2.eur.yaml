@@ -216,7 +216,7 @@ segments:
       - [0x0003f5b8, asm, data/teammates] # FUN_teammate_setupRelated_0023f5b8
       - [0x0003f750, c, data/money] # CheckCoinCollected_0023f750
       - [0x0003f820, c, data/race] # HasPlayerBeatenNpcInRace 0023f820
-      - [0x0003f890, asm, data/q_rally] # UpdateQRallyTargetTown_0023f890
+      - [0x0003f890, c, data/q_rally] # UpdateQRallyTargetTown_0023f890
       - [0x0003f990, asm, data/building] # IsBuildingVisible_0023f990
       - [0x0003fa60, asm, data/email] # GetReceivedEmailIndex_0023fa60
 
@@ -428,8 +428,8 @@ segments:
       - [0x0005f990, asm, logic/world/common] # FUN_0025f990
       - [0x0005fc30, asm, logic/world/f113_fiju_city] # handleFuji_OtomiObj_related_0025fc30
       - [0x0005fc90, asm, logic/world/f111_ufo] # handleUfoObjRelated_0025fc90
-      - [0x0005fd40, asm, logic/world/f211_bridge] # Handle211Objects_0025fd40
-      - [0x0005fe50, asm, logic/world/f202_temple] # Handle202Objects_0025fe50
+      - [0x0005fd40, c, logic/world/f211_bridge] # Handle211Objects_0025fd40
+      - [0x0005fe50, c, logic/world/f202_temple] # Handle202Objects_0025fe50
       - [0x0005ff60, asm, logic/world/f213_windmills] # handleWindmills_0025ff60
       
       # Action logic
