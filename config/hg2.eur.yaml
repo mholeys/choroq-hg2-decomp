@@ -127,11 +127,11 @@ segments:
       - [0x00008580, asm, maths/ivec_to_fradians] # IVecToFVecRadians_00208580
       - [0x000085f0, asm, maths/clamp_angle_radians] # invertSignOfAngle_002085f0
       
-      - [0x00008640, asm, maths/00008640] # does matrix related things
-      - [0x000086c0, asm, maths/000086c0] # does matrix related things FUN_RotMatrixFromDirVec_maybe_002086c0
-      - [0x00008738, asm, maths/00008738] # does matrix related things FUN_YRotMaxYawHelper_maybe_00208738
+      - [0x00008640, c, maths/world] # does matrix related things
+      #- [0x000086c0, asm, maths/000086c0] # does matrix related things FUN_RotMatrixFromDirVec_maybe_002086c0
+      #- [0x00008738, asm, maths/00008738] # does matrix related things FUN_YRotMaxYawHelper_maybe_00208738
       
-      - [0x00008790, asm, cod/00008790] # SetRaycastFunctionType_00208790
+      #- [0x00008790, asm, cod/00008790] # SetRaycastFunctionType_00208790
 
       - [0x000087b0, asm, cod/000087b0] # DrawFadeToBlack_maybe_002087b0
       - [0x000087d8, asm, cod/000087d8] # DrawBadAfterimageFilter called in main
@@ -214,8 +214,8 @@ segments:
       - [0x0003da88, asm, data/inventory] # GetOwnedItemsIndexAtOffset_0023da88
       - [0x0003f158, asm, data/flags] # CheckPlayerHasVisitedShop_0023f158
       - [0x0003f5b8, asm, data/teammates] # FUN_teammate_setupRelated_0023f5b8
-      - [0x0003f750, asm, data/money] # CheckCoinCollected_0023f750
-      - [0x0003f820, asm, data/race] # HasPlayerBeatenNpcInRace 0023f820
+      - [0x0003f750, c, data/money] # CheckCoinCollected_0023f750
+      - [0x0003f820, c, data/race] # HasPlayerBeatenNpcInRace 0023f820
       - [0x0003f890, asm, data/q_rally] # UpdateQRallyTargetTown_0023f890
       - [0x0003f990, asm, data/building] # IsBuildingVisible_0023f990
       - [0x0003fa60, asm, data/email] # GetReceivedEmailIndex_0023fa60

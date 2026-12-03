@@ -49,9 +49,9 @@ struct PlayerData {
 	uint32_t coinsCollected[4]; // 1 is visible, 0 is collected
 	uint32_t unknown_x554;
 	uint64_t racerBeatenFlags[7];
-	uint8_t unknown_x590;
-    uint8_t unknown_x591;
-    uint8_t unknown_x592;
+	// uint8_t unknown_x590; // padding
+    // uint8_t unknown_x591;
+    // uint8_t unknown_x592;
 	uint32_t unknown_x598[4];
 	Email emails[132];
 	char name[10];
@@ -72,9 +72,9 @@ struct PlayerData {
 	char player2Name[10]; // Copied when in 2 player mode
 	char player2NamePadding[10]; // probably was wider for Japanese version
 	uint8_t TwoPlayer_P1_Scores[10];
-	uint8_t padding_x69D;
+	// uint8_t padding_x69D;
 	uint8_t TwoPlayer_P1_Attempts[10];
-	uint8_t padding_x6A7;
+	// uint8_t padding_x6A7;
 
 	// Block of unknown player data
 	// from 0x6A8-0xB78
@@ -133,7 +133,7 @@ struct PlayerData {
 
 	uint16_t townWarpUnlocks;
 
-	uint8_t padding_x12DC;
+	// uint8_t padding_x12DC;
 
 	uint8_t radio;
 	uint16_t radioVolume;
@@ -141,7 +141,7 @@ struct PlayerData {
 	uint16_t currentStampPage;
 	uint16_t currentStampPicture;
 
-	uint32_t padding_x12E4;
+	// uint32_t padding_x12E4;
 
 	uint16_t settingsAcceleration;
 	uint16_t settingsBrake;
@@ -164,7 +164,7 @@ struct PlayerData {
 	
 	uint8_t grandprix_raceResults[7][8 * 3]; // 7 Races, 3 bytes per team, 1 byte for each racer point
 
-	uint16_t padding_x33BC;
+	// uint16_t padding_x33BC;
 
 	uint16_t raceResultsNoteTeammate[53]; // byte for town, byte for npc, for teammate 1 and teammate 2
 	char currencyNameEu[16];
