@@ -8,7 +8,6 @@ extern int QRallyTargetTown;
 extern char QRallyTownOrder[];
 extern int TimeCounter;
 
-// INCLUDE_ASM("asm.eur/nonmatchings/data/q_rally", UpdateQRallyTargetTown_0023f890);
 void UpdateQRallyTargetTown_0023f890(int qRallyStageIndex) {
     u32 total;
 
@@ -26,8 +25,6 @@ void UpdateQRallyTargetTown_0023f890(int qRallyStageIndex) {
     QRallyTargetTown = QRallyTownOrder[qRallyStageIndex];
 }
 
-
-// INCLUDE_ASM("asm.eur/nonmatchings/data/q_rally", GetNextQRallyTownIndex_maybe_0023f918);
 s32 GetNextQRallyTownIndex_maybe_0023f918(void) {
     s32 town;
 
@@ -42,8 +39,6 @@ s32 GetNextQRallyTownIndex_maybe_0023f918(void) {
     }
     return town;
 }
-
-
 
 bool CheckCurrentDoorIsQGarageForQRally_0023f970(GameState* gState) {
     bool valid;

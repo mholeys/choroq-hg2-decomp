@@ -218,7 +218,7 @@ segments:
       - [0x0003f820, c, data/race] # HasPlayerBeatenNpcInRace 0023f820
       - [0x0003f890, c, data/q_rally] # UpdateQRallyTargetTown_0023f890
       - [0x0003f990, asm, data/building] # IsBuildingVisible_0023f990
-      - [0x0003fa60, asm, data/email] # GetReceivedEmailIndex_0023fa60
+      - [0x0003fa60, c, data/email] # GetReceivedEmailIndex_0023fa60
 
       # There might be multiple functions like, render and logic that do the same region/course
       - [0x0003fb78, asm, logic/course/common] # FUN_0023fb78

@@ -3,13 +3,6 @@
 #include "common.h"
 #include "data/types.h"
 
-struct Email {
-	uint8_t read : 1;
-	uint8_t index : 7;
-};
-typedef struct Email Email;
-//static_assert(sizeof(struct Email) == 1, "Email struct size mismatch");
-
 struct QuickRaceResult {
 	int32_t bestLap;
 	int32_t bestTime;
@@ -53,7 +46,8 @@ struct PlayerData {
     // uint8_t unknown_x591;
     // uint8_t unknown_x592;
 	uint32_t unknown_x598[4];
-	Email emails[132];
+	byte emails[128];
+	int emailSize;
 	char name[10];
 	char namePad[9]; // japanese version probably was wider
 	char currencyName_unused[7];
