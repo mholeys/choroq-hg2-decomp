@@ -154,8 +154,8 @@ segments:
       - [0x00008c50, asm, cod/00008c50] # see 8790 FUN_PossibleSpecialCaseRaycast_00208c50
       - [0x00008d30, asm, cod/00008d30] # unused?
       
-      - [0x00008e30, asm, menus/language_menu]
-      - [0x00009048, asm, menus/intro_menu]
+      - [0x00008e30, c, menus/language_menu]
+      - [0x00009048, c, menus/intro_menu]
       - [0x000093d0, asm, menus/main_menu]
       - [0x0000b240, asm, input/controller]
       - [0x0000b8f8, asm, loading/loading]
@@ -418,8 +418,8 @@ segments:
       # world logic
       - [0x0005e800, asm, logic/world/f223_peach_town] # handlePeachtownRelated_0025e800
       - [0x0005e9f0, asm, logic/world/f023_my_city] # handleMyCityObjects_0025e9f0
-      - [0x0005eb40, asm, logic/world/f210_mushroom_road] # handleMushroomRd_FluffyMushroomObj_related_0025eb40
-      - [0x0005ec68, asm, logic/world/f203_white_mountain] # handleWhiteMountainObjects_related_0025ec68
+      - [0x0005eb40, c, logic/world/f210_mushroom_road] # handleMushroomRd_FluffyMushroomObj_related_0025eb40
+      - [0x0005ec68, c, logic/world/f203_white_mountain] # handleWhiteMountainObjects_related_0025ec68
       - [0x0005ee90, asm, logic/world/f233_papaya_island] # handlePapayaIsland233Objects_0025ee90
       - [0x0005f180, asm, logic/world/f011_lighthouse] # handleLighthouse011Objects_0025f180
       - [0x0005f370, asm, logic/world/f012_ruins] # handleRuinsObjects_0025f370
@@ -917,8 +917,57 @@ segments:
       - [0x001d5188, rodata, lib/libkernl]
       
       - [0x001D5800, lit4, lit4/1D5800] # .lit4
-      - [0x001D5F80, sdata, sdata/1D5F80] # .sdata
-  
+      - [0x001D5F80, sdata, sdata/1D5F80] # Global?
+      - [0x001D5F90, sdata, sdata/1D5F90] # /drawing/  button hints
+      - [0x001D5FA0, sdata, sdata/1D5FA0] # menus/main_menu
+      - [0x001D5FA8, sdata, sdata/1D5FA8] # menus/language_menu
+      - [0x001D5FD0, sdata, sdata/1D5FD0] # menus/main_menu - again which probably makes intro/language part of main
+      - [0x001D60A8, sdata, sdata/1D60A8] # controller
+      - [0x001D60C0, sdata, sdata/1D60C0] # loading
+      - [0x001D60E8, sdata, sdata/1D60E8] # menus/pause
+      - [0x001D65B8, sdata, sdata/1D65B8] # car/car
+      - [0x001D65E8, sdata, sdata/1D65E8] # drawing/world
+      - [0x001D6608, sdata, sdata/1D6608] # data/save
+      - [0x001D6690, sdata, sdata/1D6690] # world/shop
+      - [0x001D6760, sdata, sdata/1D6760] # my garage - might mean garage is not in shop tu
+      - [0x001D6788, sdata, sdata/1D6788] # menus/race_results
+      - [0x001D6908, sdata, sdata/1D6908] # menus/dialogue
+      - [0x001D6950, sdata, sdata/1D6950] # ? track choice?
+      - [0x001D6A20, sdata, sdata/1D6A20] # worldhud
+      - [0x001D6A28, sdata, sdata/1D6A28] # ? not got a section name yet, its getting part data
+      - [0x001D7308, sdata, sdata/1D7308] # ? not got a section name yet, quick race related
+      - [0x001D73D0, sdata, sdata/1D73D0] # ? not got a section name yet, might be with above
+      - [0x001D73D8, sdata, sdata/1D73D8] # ? not got a section name yet, probably with qr, 2 player race menu
+      - [0x001D7430, sdata, sdata/1D7430] # jp left over?
+      - [0x001D7438, sdata, sdata/1D7438] # logic/ai
+      - [0x001D7460, sdata, sdata/1D7460] # ? not got a section name yet, golf text
+      - [0x001D74F8, sdata, sdata/1D74F8] # Probably another action, or shop
+      - [0x001D7540, sdata, sdata/1D7540] # ? debug / race course names maybe its own tu?
+      - [0x001D7558, sdata, sdata/1D7558] # ? debug / race/town names  maybe its own tu?
+      - [0x001D75E0, sdata, sdata/1D75E0] # ? debug / town-npc names maybe its own tu? (shop body config strings)
+      - [0x001D7BB0, sdata, sdata/1D7BB0] # action figure 8 instructions/results screen
+      - [0x001D7C30, sdata, sdata/1D7C30] # menus/keyboard keyboard char
+      - [0x001D7F00, sdata, sdata/1D7F00] # logic/action/A14 
+      - [0x001D7F10, sdata, sdata/1D7F10] # logic/action/A06
+      - [0x001D7F48, sdata, sdata/1D7F48] # menus/mygarage  /emails
+      - [0x001D8798, sdata, sdata/1D8798] # ui/book and stamps so probably one tu
+      # - [0x001D87A8, sdata, sdata/1D87A8] # ui/book-Results but it is probably ui/book tu as cross over
+      - [0x001D8820, sdata, sdata/1D8820] # currently tu is labelled as "ui" - buy/sell parts menu
+      - [0x001D8920, sdata, sdata/1D8920] # same as above, but might be different tu - menus/main_results
+
+      # These might all be one block, debug menu, or new game, or ending credits, seems odd to be one but they cross over at ending/osd/task_debugMenu_drawRaceCourses
+      - [0x001D89A8, sdata, sdata/1D89A8] # Possibly different tu to debug menu; "ending"
+      - [0x001D89B0, sdata, sdata/1D89B0] # debug/menu (based on q factory reused string)
+      - [0x001D8DF0, sdata, sdata/1D8DF0] # debug/menu french (based on q factory reused string)
+      - [0x001D9248, sdata, sdata/1D9248] # debug/menu german (based on q factory reused string)
+      - [0x001D9698, sdata, sdata/1D9698] # debug/osd
+      - [0x001D96C8, sdata, sdata/1D96C8] # debug/menu; course menu
+      - [0x001D9780, sdata, sdata/1D9780] # debug/menu; action menu
+      - [0x001D9820, sdata, sdata/1D9820] # debug/menu - again (top level)
+      - [0x001D9848, sdata, sdata/1D9848] # debug/osd - again (car)
+      # End of sdata     
+
+
   - name: bss
     type: code
     start: 0x1D98B0

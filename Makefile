@@ -65,7 +65,8 @@ ORIGINAL_ROM := $(SERIAL).rom
 
 ##########################################
 # Flags
-OPT_FLAGS      := -O2 -g3 -G8
+# Almost certain -G8 as strings are often 8 -> sdata >8 -> rodata
+OPT_FLAGS      := -O2 -g3 -G8 -fshort-enums
 LOOP_UNROLL    :=
 MIPSISET       := -fno-builtin-printf 
 

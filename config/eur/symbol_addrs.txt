@@ -10,8 +10,6 @@ _root                        = 0x002001d0;  // type:func
 g_LanguageFlag = 0x003d5f84; // type:s32
 g_DisplayMode =  0x003d5f88; // type:s32
 
-g_LanguageStrings = 0x003d5fa8; // type:char
-
 g_scePadState = 0x003d60b0; // type:s16
 
 g_CurrentlyLoading = 0x003d60c0; // type:s32
@@ -77,13 +75,13 @@ pauseMenu_Data = 0x017cbe10; // type:u8 size:33695
 camera_first_person_camera_rotation = 0x017d41b0; // type:f32
 camera_rotation_offset_maybe = 0x017d41b4; // type:f32
 camera_rotation_offset2_maybe = 0x017d41b8; // type:f32
-vector3_ARRAY_017d41f0 = 0x017d41f0; // type:f32 size:512
-uint16_t_ARRAY_017d49f0 = 0x017d49f0; // type:u16 size:64
+vector3_ARRAY_017d41f0 = 0x017d41f0; // type:f32 size:2048
+uint16_t_ARRAY_017d49f0 = 0x017d49f0; // type:u16 size:128
 
-PlayersShopBodyMatrix_possibly = 0x017f6730; // type:f32 size:16
+PlayersShopBodyMatrix_possibly = 0x017f6730; // type:f32 size:64
 NPC_ShopMatrix_Possibly = 0x017f67c0; // type:u32
-sceVu0FMATRIX_017f6850 = 0x017f6850; // type:f32 size:16
-sceVu0FMATRIX_017f6890 = 0x017f6890; // type:f32 size:16
+sceVu0FMATRIX_017f6850 = 0x017f6850; // type:f32 size:64
+sceVu0FMATRIX_017f6890 = 0x017f6890; // type:f32 size:64
 
 sif_SNDMOD_handle = 0x01802ac0; // type:u8 size:40
 keyboardEntryLetterPtr = 0x01804b00; // type:u32
@@ -157,11 +155,11 @@ g_LoadedCarProperties = 0x01824270; // type:u8 size:120
 g_PartsMeshPositions = 0x018242e8; // type:s32
 g_TireMeshPositions = 0x01824318; // type:s32
 g_movingObjectArea = 0x01824330; // type:s32
-g_loadedFieldObj = 0x01824da0; // type:s32
+g_loadedFieldObj = 0x01824da0; // type:s32 size:96
 pToLoadedObj_0_0 = 0x01824de8; // type:s32
 pPeachTownPurseObjectPosition = 0x01824df0; // type:s32
-LightingMatrixMaybe = 0x01824e00; // type:f32 size:16
-PossibleMatrix = 0x01824f40; // type:f32 size:16
+LightingMatrixMaybe = 0x01824e00; // type:f32 size:64
+PossibleMatrix = 0x01824f40; // type:f32 size:64
 g_PlayerData = 0x01824f80; // type:u8 size:0x3448
 g_Player2Data = 0x018283c8; // type:u8 size:0x3448
 
@@ -169,7 +167,7 @@ ShopGifPacketAreas = 0x0182b810; // type:u8
 player1Pos_maybe = 0x0182c82a; // type:u8
 player2Pos_maybe = 0x0182c82e; // type:u8
 
-CurrentRaceTime = 0x0182c888; // type:u32 size:24
+CurrentRaceTime = 0x0182c888; // type:u32 size:96
 
 
 // text / Functions
@@ -962,50 +960,50 @@ FUN_002589d0 = 0x002589d0; // type:func
 FUN_00258cb8 = 0x00258cb8; // type:func
 task_drawPaintShopMenu_00258d38 = 0x00258d38; // type:func
 S_DrawOverheadPaintSprayerDropDown_00258e58 = 0x00258e58; // type:func
-sndmod_Initialise_00258ed8 = 0x00258ed8; // type:func
-sndmod_EnginePlay_Rpms_00259918 = 0x00259918; // type:func
-sndmod_LoadLRSounds_00259a58 = 0x00259a58; // type:func
-sndmod_Bind_and_HeapInit_00259bd8 = 0x00259bd8; // type:func
-sndmod_progInitWork_and_stopSddr_00259c38 = 0x00259c38; // type:func
-sndmod_sddrTvbfAdrs_00259c78 = 0x00259c78; // type:func
-sndmod_sddrTsqfAdrs_00259d20 = 0x00259d20; // type:func
-sndmod_sddrTvbfTrns_00259dc8 = 0x00259dc8; // type:func
-sndmod_sddrTsqfTrns_00259ea0 = 0x00259ea0; // type:func
-sndmod_sddrCtrlMono_param_00259f78 = 0x00259f78; // type:func
-sndmod_sddrCtrlMono_0025a020 = 0x0025a020; // type:func
-sndmod_sddrCtrlData_0025a0e0 = 0x0025a0e0; // type:func
-sndmod_sddrCtrlData_2_0025a190 = 0x0025a190; // type:func
-sndmod_sddrMuteData_0025a248 = 0x0025a248; // type:func
-sndmod_sddrAdsrData_0025a2f8 = 0x0025a2f8; // type:func
-sndmod_sddrSongData_0025a3a8 = 0x0025a3a8; // type:func
-sndmod_sddrStopMode_0025a450 = 0x0025a450; // type:func
-sndmod_sddrSddrBusy_0025a4f8 = 0x0025a4f8; // type:func
-sndmod_sddrReadData_0025a5b0 = 0x0025a5b0; // type:func
-sndmod_sddrHardData_0025a690 = 0x0025a690; // type:func
-sndmod_sddrSoftData_andInit_0025a780 = 0x0025a780; // type:func
-sound_SetSoundVolume_0025a868 = 0x0025a868; // type:func
+sndmod_Initialise = 0x00258ed8; // type:func
+sndmod_EnginePlay_Rpms = 0x00259918; // type:func
+sndmod_LoadLRSounds = 0x00259a58; // type:func
+sndmod_Bind_and_HeapInit = 0x00259bd8; // type:func
+sndmod_progInitWork_and_stopSddr = 0x00259c38; // type:func
+sndmod_sddrTvbfAdrs = 0x00259c78; // type:func
+sndmod_sddrTsqfAdrs = 0x00259d20; // type:func
+sndmod_sddrTvbfTrns = 0x00259dc8; // type:func
+sndmod_sddrTsqfTrns = 0x00259ea0; // type:func
+sndmod_sddrCtrlMono_param = 0x00259f78; // type:func
+sndmod_sddrCtrlMono = 0x0025a020; // type:func
+sndmod_sddrCtrlData = 0x0025a0e0; // type:func
+sndmod_sddrCtrlData_2 = 0x0025a190; // type:func
+sndmod_sddrMuteData = 0x0025a248; // type:func
+sndmod_sddrAdsrData = 0x0025a2f8; // type:func
+sndmod_sddrSongData = 0x0025a3a8; // type:func
+sndmod_sddrStopMode = 0x0025a450; // type:func
+sndmod_sddrSddrBusy = 0x0025a4f8; // type:func
+sndmod_sddrReadData = 0x0025a5b0; // type:func
+sndmod_sddrHardData = 0x0025a690; // type:func
+sndmod_sddrSoftData_andInit = 0x0025a780; // type:func
+sound_SetSoundVolume = 0x0025a868; // type:func
 FUN_0025a8b0 = 0x0025a8b0; // type:func
 FUN_0025a928 = 0x0025a928; // type:func
 sndmod_InitialiseEngineVolume = 0x0025a9f0; // type:func
 sndmod_sddr_EngineInit = 0x0025aa28; // type:func
-sndmod_sdr_EngineVols_0025aa68 = 0x0025aa68; // type:func
-sndmod_sddr_EngineRpms_0025ab18 = 0x0025ab18; // type:func
-sndmod_sddr_EngineStop_0025abe0 = 0x0025abe0; // type:func
-sndmod_sddr_EngineMute_0025ac88 = 0x0025ac88; // type:func
-sndmod_sddr_EngineLoud_0025ad30 = 0x0025ad30; // type:func
-sndmod_sddr_RadioInit_0025add8 = 0x0025add8; // type:func
-sndmod_sddr_RadioVols_0025ae18 = 0x0025ae18; // type:func
-sndmod_sddr_RadioTune_0025aec0 = 0x0025aec0; // type:func
-sndmod_sddr_RadioPlay_0025af68 = 0x0025af68; // type:func
-sndmod_sddr_RadioStop_0025afa8 = 0x0025afa8; // type:func
-sndmod_sddr_RadioMute_0025afe8 = 0x0025afe8; // type:func
-sndmod_sddr_RadioLoud_0025b028 = 0x0025b028; // type:func
-sndmod_sddrHardData_2_0025b068 = 0x0025b068; // type:func
-sndmod_sddrSoftData_2_0025b120 = 0x0025b120; // type:func
-sndmod_sddrHeapInit_0025b1c8 = 0x0025b1c8; // type:func
+sndmod_sdr_EngineVols = 0x0025aa68; // type:func
+sndmod_sddr_EngineRpms = 0x0025ab18; // type:func
+sndmod_sddr_EngineStop = 0x0025abe0; // type:func
+sndmod_sddr_EngineMute = 0x0025ac88; // type:func
+sndmod_sddr_EngineLoud = 0x0025ad30; // type:func
+sndmod_sddr_RadioInit = 0x0025add8; // type:func
+sndmod_sddr_RadioVols = 0x0025ae18; // type:func
+sndmod_sddr_RadioTune = 0x0025aec0; // type:func
+sndmod_sddr_RadioPlay = 0x0025af68; // type:func
+sndmod_sddr_RadioStop = 0x0025afa8; // type:func
+sndmod_sddr_RadioMute = 0x0025afe8; // type:func
+sndmod_sddr_RadioLoud = 0x0025b028; // type:func
+sndmod_sddrHardData_2 = 0x0025b068; // type:func
+sndmod_sddrSoftData_2 = 0x0025b120; // type:func
+sndmod_sddrHeapInit = 0x0025b1c8; // type:func
 sndmod_PlaySound = 0x0025b2c8; // type:func
 sndmod_init_related_0025b2e8 = 0x0025b2e8; // type:func
-sndmod_sddrStopMode1_0025b328 = 0x0025b328; // type:func
+sndmod_sddrStopMode1 = 0x0025b328; // type:func
 sndmod_song_related_0025b340 = 0x0025b340; // type:func
 sndmod_sddrSongData_fixed_1_0_0025b3a8 = 0x0025b3a8; // type:func
 sndmod_sddrSongData_Fixed2_0_0025b3c8 = 0x0025b3c8; // type:func
@@ -1013,9 +1011,9 @@ sndmod_sddrSongData_Fixed3_0_0025b3e8 = 0x0025b3e8; // type:func
 sndmod_sddrSongData_Fixed4_0_0025b408 = 0x0025b408; // type:func
 sndmod_sddrSongData_Fixed5_0_0025b428 = 0x0025b428; // type:func
 sndmod_sddrSongData_Fixed6_0_0025b448 = 0x0025b448; // type:func
-sndmod_StopEngineNoises_maybe_0025b468 = 0x0025b468; // type:func
+sndmod_StopEngineNoises = 0x0025b468; // type:func
 sndmod_sddr_EngineLoud_0n1_0025b4c8 = 0x0025b4c8; // type:func
-sndmod_UpdateCarSounds_maybe_0025b4e8 = 0x0025b4e8; // type:func
+sndmod_UpdateCarSounds = 0x0025b4e8; // type:func
 sndmod_UpdateRadioGameTime = 0x0025b528; // type:func
 task_HandleWorldDoorTriggering_0025b5b0 = 0x0025b5b0; // type:func
 A01_CheckPositionValid_0025b9a8 = 0x0025b9a8; // type:func
@@ -4665,30 +4663,40 @@ D_00357EF0 = 0x00357EF0; // type:asciz
 
 
 
-AiDrivingPaths = 0x002DBA28; // type:s32 size:32
+AiDrivingPaths = 0x002DBA28; // type:s32 size:128
 
 
-ufoPosition =  0x002a8260; // type:f32 size:4
+ufoPosition =  0x002a8260; // type:f32 size:16
 
-GemBlackOpalPosition = 0x002c6330; // type:f32 size:4
-FlowerPosition = 0x002c6340; // type:f32 size:4
-GemRedRubyPosition = 0x002c6350; // type:f32 size:4
-LightHouseCastPosition = 0x002c6360; // type:f32 size:4
-FountainPenPosition = 0x002c6370; // type:f32 size:4
-GemBlueSapphirePosition = 0x002c6380; // type:f32 size:4
-UFO_DrawTint = 0x002c6390; // type:f32 size:4
-UFO_DrawVec =  0x002c63a0; // type:f32 size:4
-GemYellowTopazPosition = 0x002c63b0; // type:f32 size:4
-GemGreenEmeraldPosition = 0x002c63c0; // type:f32 size:4
-WindmillPositions = 0x002c63d0; // type:f32 size:88
+PeachTownPursePosition = 0x002c62a0; // type:f32 size:16
+MyCityFlowersPosition = 0x002c62b0; // type:f32 size:16
+MyCityObj2Position = 0x002c62c0; // type:f32 size:16
+MyCityGoldPeachPosition = 0x002c62d0; // type:f32 size:16
+FluffyMushroomPosition = 0x002c62e0; // type:f32 size:16
+GemRedVioletAmethystPosition = 0x002c62f0; // type:f32 size:16
+GemVioletMoonstonePosition = 0x002c6300; // type:f32 size:16
+GemRedVioletAmethystItemIndex = 0x002c6310; // type:s32
+GemVioletMoonstoneItemIndex = 0x002c6314; // type:s32
+
+GemBlackOpalPosition = 0x002c6330; // type:f32 size:16
+FlowerPosition = 0x002c6340; // type:f32 size:16
+GemRedRubyPosition = 0x002c6350; // type:f32 size:16
+LightHouseCastPosition = 0x002c6360; // type:f32 size:16
+FountainPenPosition = 0x002c6370; // type:f32 size:16
+GemBlueSapphirePosition = 0x002c6380; // type:f32 size:16
+UFO_DrawTint = 0x002c6390; // type:f32 size:16
+UFO_DrawVec =  0x002c63a0; // type:f32 size:16
+GemYellowTopazPosition = 0x002c63b0; // type:f32 size:16
+GemGreenEmeraldPosition = 0x002c63c0; // type:f32 size:16
+WindmillPositions = 0x002c63d0; // type:f32 size:352
 
 // Q Rally
 QRallyTownOrder = 0x002a81e0; // type:s8 size:6
 
 
 // Shadow
-shadowMatrixShop = 0x002a3d60; // type:f32 size:16
-shadowMatrixObj = 0x002a3dc0; // type:f32 size:16
+shadowMatrixShop = 0x002a3d60; // type:f32 size:64
+shadowMatrixObj = 0x002a3dc0; // type:f32 size:64
 
 
 ufoYChangeF = 0x003D5B94; // type:f32
@@ -4700,3 +4708,48 @@ ufoMoveX2 = 0x003D5BA8; // type:f32
 ufoMoveZ1 = 0x003D5BAC; // type:f32
 ufoMoveZ2 = 0x003D5BB0; // type:f32
 ufoY = 0x003D5BB4; // type:f32
+
+
+// Language menu string
+LanguagesStr = 0x0029f350; // type:u32 size:48
+
+// LBA references
+sound_cq_main_tvb     = 0x0029f5c0; // type:u32
+sound_cq_main_tsq     = 0x0029f5cc; // type:u32
+sound_action_tvb_ref  = 0x0029f5d8; // type:u32
+sound_action_tsq_ref  = 0x0029f5e4; // type:u32
+sound_1ch_l_vag_ref   = 0x0029f5f0; // type:u32
+sound_1ch_r_vag_ref   = 0x0029f5fc; // type:u32
+sound_2ch_l_vag_ref   = 0x0029f608; // type:u32 
+sound_2ch_r_vag_ref   = 0x0029f614; // type:u32
+sound_3ch_l_vag_ref   = 0x0029f620; // type:u32
+sound_3ch_r_vag_ref   = 0x0029f62c; // type:u32
+sound_bgm_tvb_ref     = 0x0029f638; // type:u32
+sound_room_1_tsq_ref  = 0x0029f644; // type:u32
+sound_bgm_01_tsq_ref  = 0x0029f650; // type:u32
+sound_bgm_02_tsq_ref  = 0x0029f65c; // type:u32
+sound_bgm_03_tsq_ref  = 0x0029f668; // type:u32
+sound_bgm_04_tsq_ref  = 0x0029f674; // type:u32
+sound_bgm_05_tsq_ref  = 0x0029f680; // type:u32
+sound_bgm_06_tsq_ref  = 0x0029f68c; // type:u32
+sound_bgm_07_tsq_ref  = 0x0029f698; // type:u32
+sound_bgm_08_tsq_ref  = 0x0029f6a4; // type:u32
+sound_bgm_09_tsq_ref  = 0x0029f6b0; // type:u32
+sound_bgm_10_tsq_ref  = 0x0029f6bc; // type:u32
+sound_bgm_11_tsq_ref  = 0x0029f6c8; // type:u32
+sound_bgm_12_tsq_ref  = 0x0029f6d4; // type:u32
+sound_replay_tsq_ref  = 0x0029f6e0; // type:u32
+sound_select_tsq_ref  = 0x0029f6ec; // type:u32
+sound_ending_tsq_ref  = 0x0029f6f8; // type:u32
+sound_demo_tsq_ref    = 0x0029f704; // type:u32
+sound_fanfare_tsq_ref = 0x0029f710; // type:u32
+
+
+TakaraCamObjData = 0x0029f380; // type:u32 size:32
+TakaraLogoTint = 0x0029f3a0; // type:f32 size:16
+TakaraLogoVecZero = 0x0029f3b0; // type:f32 size:16
+TakaraLogoGifSpace = 0x0029f3c0; // type:s8 size:48
+TakaraLogoScaleSpeed = 0x003d582c; // type:f32 size:4
+TakaraLogoScaler = 0x003d5830; // type:f32 size:4
+
+
