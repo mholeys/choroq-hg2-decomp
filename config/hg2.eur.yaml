@@ -721,7 +721,7 @@ segments:
       - [0x000fd1f0, rodata, drawing/drawing_common]
       
       - [0x000fd628, rodata, ro/0fd628]
-      - [0x000fd698, rodata, taskman/taskman]
+      - [0x000fd698, .rodata, taskman/taskman]
       - [0x000fd6a8, rodata, winman/winman]
       - [0x000fd6e0, rodata, menus/main_menu] # Main menu
       - [0x000fdb68, rodata, ro/0fdb68]

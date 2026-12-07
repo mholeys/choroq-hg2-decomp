@@ -85,8 +85,7 @@ Task* AddGameTask(Task* parent, TaskFunc function, uint32_t parameter) {
 		p_freeTask++;
 		i++;
 	}
-	// showErrorf_00200800("TASK OVERFLOW\n");
-	showErrorf_00200800(D_002FD698);
+	showErrorf_00200800("TASK OVERFLOW\n");
 	return NULL;
 }
 
