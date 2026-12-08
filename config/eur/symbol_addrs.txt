@@ -63,6 +63,8 @@ sceGsDrawEnv2_0_i1 = 0x003da480; // type:u8 size:128
 
 g_Windows = 0x003ee640; // type:u8 0x300
 
+PlayItLogoGifPacket = 0x003EE940; // type:u64 size:192
+
 PARTS_BIN_data = 0x003eea00; // type:u32
 PARTS_BIN_TEXTURE_OFFSET = 0x003eea30; // type:u32
 wheel_bin_model_data = 0x0042ea00; // type:u32
