@@ -156,7 +156,7 @@ segments:
       
       - [0x00008e30, c, menus/language_menu]
       - [0x00009048, c, menus/intro_menu]
-      - [0x000093d0, asm, menus/main_menu]
+      - [0x000093d0, c, menus/main_menu]
       - [0x0000b240, asm, input/controller]
       - [0x0000b8f8, asm, loading/loading]
       

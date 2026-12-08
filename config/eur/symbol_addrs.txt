@@ -132,6 +132,9 @@ libkernl_eeloadfile_cd = 0x0181e5c0; // type:u32
 libkernl_eeloadfile__lfversion = 0x0181e5e8; // type:u32
 
 g_TaskStack = 0x0181f8f0; // type:u8 size:0x900
+
+
+MainMenuGifPacket = 0x01820200; // type:u8 
 MenuGifTag_probably = 0x018202c0; // type:u8 size:0x20
 g_Field0_MeshOffsetTable = 0x01820340; // type:s32
 g_WheelMeshPositions = 0x01820350; // type:s32
@@ -4712,6 +4715,9 @@ ufoY = 0x003D5BB4; // type:f32
 
 // Language menu string
 LanguagesStr = 0x0029f350; // type:u32 size:48
+
+// Main menu strings
+MainMenuOptions = 0x0029F4D0; // type:u32 size:64
 
 // LBA references
 sound_cq_main_tvb     = 0x0029f5c0; // type:u32

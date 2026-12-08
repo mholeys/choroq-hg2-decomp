@@ -30,7 +30,7 @@ struct Window {
 	uint8_t startOptionsAt; // 1 = start selection at option index 1, cannot select 0
 	uint8_t optionCount;
 	uint8_t unknown_0xC; // padding?
-	uint8_t selectedOption;
+	int8_t selectedOption;
 	uint8_t selectorFlag;
 	uint8_t optionPtrCount;
 	uint8_t animationFlags;
@@ -47,13 +47,13 @@ typedef struct Window Window;
 extern Window g_WindowStack[WINMAN_WINSTACK_SIZE];
 
 
-int WinMan_DrawWindow(Window* window, GameState* gState, int param3);
-void WinMan_DrawTextInWindow(Window* window, char* text, uint8_t style);
-void WinMan_InitCornerBoxRect(Window* window, uint32_t param2);
-int WinMan_DrawCurrentWindow(Window* window, GameState* gState);
-Window* WinMan_CreateWindow(Task* task);
-void WinMan_FUN_00206040(Window* window, uint32_t param2);
-void WinMan_AddOptionsToWindow(Window* window, char** options, int optionCount, int visibleSize);
-void WinMan_FUN_00206228(Window* window, WindowOptionStyle style);
-void WinMan_FUN_00206288(Window* window, WindowOptionStyle style);
-int WinMan_GetWidthOfRow(Window* window, int index);
+int winman_DrawWindow(Window* window, GameState* gState, int param3);
+void winman_DrawTextInWindow(Window* window, char* text, uint8_t style);
+void winman_InitCornerBoxRect(Window* window, uint32_t param2);
+int winman_DrawCurrentWindow(Window* window, GameState* gState);
+Window* winman_CreateWindow(Task* task);
+void winman_FUN_00206040(Window* window, uint32_t param2);
+void winman_AddOptionsToWindow(Window* window, char** options, int optionCount, int visibleSize);
+void winman_FUN_00206228(Window* window, WindowOptionStyle style);
+void winman_FUN_00206288(Window* window, WindowOptionStyle style);
+int winman_GetWidthOfRow(Window* window, int index);

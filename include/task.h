@@ -24,7 +24,7 @@ struct Task {
 	struct Task* parent;
 	int parameter;
 	int working_0;
-	undefined1 working_1;
+	char working_1;
 	undefined1 working_2;
 	undefined1 working_3;
 	undefined1 working_4;
