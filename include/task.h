@@ -17,7 +17,7 @@ struct Task {
 	uint8_t unknown0x1;
 	int16_t unknown0x2;
 	uint32_t unknown0x4;
-	uint32_t callCount;
+	int32_t callCount;
 	TaskFunc p_taskFn; // TaskFunc
 	struct Task* subTaskStack;
 	struct Task* nextTask;
