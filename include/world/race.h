@@ -9,6 +9,6 @@ void FUN_0020ffe8(void);
 void RaceRelated_MaybeMainTask_00210070(Task *task, GameState *gState);
 void task_RaceStart(Task *task, GameState *gState);
 void FUN_00210e10(int townIndex,int shopIndex, Task *task, GameState *gState);
-void world_handling_002110e8(Task *task, GameState *gState, long reasonForStart);
+void world_handling_002110e8(Task* task, GameState* gState, int reasonForStart);
 void FUN_00211270(Task *task, GameState *gState);
 

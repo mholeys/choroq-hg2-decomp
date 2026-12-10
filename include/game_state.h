@@ -50,7 +50,7 @@ struct GameState {
 	undefined4 unknown0x1C;
 	undefined1  unknown0x20;
 	uint8_t shopReturnIndex; // Places you outside this number when you leave shop. Shop usually sets this
-	uint8_t shopState; // if not FF then it teleports you to PollePolle Papya
+	int8_t shopState; // if not FF then it teleports you to PollePolle Papya
 	uint8_t townIndex; // MyCity being 0. Updates via shop or warp. Also used for course index? 
 	undefined4 unknown_value0003; // probably padding?
 	uint32_t flags; // has 4 in it, 0x400000 is door related

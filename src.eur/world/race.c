@@ -4,6 +4,12 @@
 #include "drawing/camera.h"
 #include "drawing/world.h"
 #include "logic/handler.h"
+#include "logic/triggers/world.h"
+#include "world/world_hud.h"
+#include "loading/loading.h"
+#include "meter/meter_common.h"
+#include "logic/coin.h"
+#include "car/car_functions.h"
 
 // INCLUDE_ASM("asm.eur/nonmatchings/world/race", FunctionforHandllers_0020f8a0);
 void FunctionforHandllers_0020f8a0(Task* task, int state_or_selector) {
@@ -34,6 +40,34 @@ INCLUDE_ASM("asm.eur/nonmatchings/world/race", task_RaceStart);
 
 INCLUDE_ASM("asm.eur/nonmatchings/world/race", FUN_00210e10);
 
-INCLUDE_ASM("asm.eur/nonmatchings/world/race", world_handling_002110e8);
+// INCLUDE_ASM("asm.eur/nonmatchings/world/race", world_handling_002110e8);
+void world_handling_002110e8(Task* task, GameState* gState, int reasonForStart) {
+    gState->flags = 0x404;
+    if (reasonForStart != 0) {
+        gState->flags = 0x80404;
+    }
+    S_SetGearShiftingFunc_0021dcb8(0);
+    SetupLightingMatrix_00226718(0, gState->shopState);
+    if (reasonForStart == 0) {
+        sndmod_UpdateRadioGameTime(gState->gameTime);
+    }
+    FunctionforHandllers_0020f8a0(task, (reasonForStart == 0) ? 0 : 2);
+    PauseTask(AddGameTask(task, task_DrawWorldHud_00244b60, 0U));
+    if (reasonForStart != 0) {
+        PauseTask(AddGameTask(task, task_SpawnCar, ((s8) gState->townIndex << 0xA) | 0x800000));
+    } else {
+        PauseTask(AddGameTask(task, task_SpawnCar, 0x20000U));
+    }
+    AddGameTask(task, world_loading_block_related_0020f3c0, 0U);
+    PauseTask(AddGameTask(task, FUN_00218888, 1U));
+    if (reasonForStart == 0) {
+        PauseTask(AddGameTask(task, task_DrawMeter, 0U));
+        PauseTask(AddGameTask(task, HandleCoinCollision_00243708, 0U));
+        PauseTask(AddGameTask(task, task_HandleWorldDoorTriggering_0025b5b0, 0U));
+    }
+    task->working_4 = 2;
+}
+
+
 
 INCLUDE_ASM("asm.eur/nonmatchings/world/race", FUN_00211270);

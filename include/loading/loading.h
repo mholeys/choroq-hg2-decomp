@@ -36,3 +36,11 @@ void task_DataLoading(Task *task,GameState *gState);
 void loading_CheckLoading(GameState *gState);
 void ShowNowLoadingScreen_0020ede8(Task *task,GameState *gState);
 void task_de_DataLoadingTask(void);
+
+
+int loading_ReadFile(LBAReference *file_reference,void *destination);
+uint32_t loading_LoadFromFile(LBAReference *to_load,void *destination_buffer,uint32_t offset,int size);
+void loading_LoadLBAFile(LBAReference *file_ref,void *destination);
+long loading_CheckStateOfCDRead_0020f0f8(void);
+void AISaveToHost(undefined8 param_1,undefined1 *param_2);
+void world_loading_block_related_0020f3c0(Task *task, GameState *gState);
