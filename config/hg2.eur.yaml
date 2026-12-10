@@ -158,7 +158,7 @@ segments:
       - [0x00009048, c, menus/intro_menu]
       - [0x000093d0, c, menus/main_menu]
       - [0x0000b240, asm, input/controller]
-      - [0x0000b8f8, asm, loading/loading]
+      - [0x0000b8f8, c, loading/loading]
       
       - [0x00000f8a0, asm, world/race] # FunctionforHandllers_0020f8a0
             
