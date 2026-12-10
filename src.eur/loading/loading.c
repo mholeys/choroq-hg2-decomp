@@ -20,6 +20,9 @@ extern int g_sceCdRMode;
 extern s32 g_sceReadRet;
 extern s32 screenshotRelated_0020e980(s32, s32);
 
+extern char g_CarLoadBuf[];
+extern CarBodyConfig * g_LoadedCarProperties[30];
+
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", copyCarModel_0020b8f8);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_PartsTyresWheels);
@@ -38,7 +41,20 @@ INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_LoadOptions_0020d668
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_loadCarOuterF_0020d8c8);
 
-INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_LoadCarOuter2_0020d9a8);
+// INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_LoadCarOuter2_0020d9a8);
+s32 loading_LoadCarOuter2_0020d9a8(Task* task, GameState* gState) {
+    s32 carIndex;
+
+    if (g_LoadingState == 0) {
+        task->working_3 = (u8) ((s32) task->parameter >> 8);
+        task->working_4 = (u8) task->parameter;
+    } else if (g_LoadingState == (task->working_4 * 2)) {
+        g_LoadingState = -1U;
+        return 0;
+    }
+    carIndex = task->working_3 + ((s32) (g_LoadingState + ((u32) g_LoadingState >> 0x1F)) >> 1);
+    return loading_loadCar_0020d450(&g_CarLoadBuf[carIndex * 0x34000], carIndex, g_LoadedCarProperties[carIndex]->bodyIndex) == NULL;
+}
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_loadGarage_0020da58);
 

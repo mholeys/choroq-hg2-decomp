@@ -17,7 +17,7 @@ int loading_LoadPauseAndCoin(Task *task,GameState *gState);
 int loading_ShopAndMenus(Task *task,GameState *gState);
 int loading_LoadField(Task *task,GameState *gState,LBAReference *fieldRef,long param_4,long param_5);
 int loading_LoadCourse(Task *task,GameState *gState,LBAReference *courseRef,uint param_4,int param_5);
-byte * loading_loadCar_0020d450(byte *param_1,int index,char carFileIndex);
+byte * loading_loadCar_0020d450(byte *param_1,int index, uint8_t carFileIndex);
 int loading_LoadOptions_0020d668(Task *task,GameState *gState);
 int loading_loadCarOuterF_0020d8c8(Task *task,GameState *gState);
 int loading_LoadCarOuter2_0020d9a8(Task *task,GameState *gState);

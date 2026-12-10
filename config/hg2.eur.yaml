@@ -160,7 +160,7 @@ segments:
       - [0x0000b240, asm, input/controller]
       - [0x0000b8f8, c, loading/loading]
       
-      - [0x00000f8a0, asm, world/race] # FunctionforHandllers_0020f8a0
+      - [0x00000f8a0, c, world/race] # FunctionforHandllers_0020f8a0
             
       - [0x00011e38, asm, task/task_quick_race_menu] # task_quick_race_menu_00211e38
       
