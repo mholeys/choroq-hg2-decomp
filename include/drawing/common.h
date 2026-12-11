@@ -23,3 +23,5 @@ int DrawTextOnScreen(int x,int y,byte *message,uint64_t style);
 void DrawText(int x,int y,char *message,uint64_t param_4);
 void DrawFramedWindow_BasedOnText_00204848(short param_1,int start_y_in_lines,short param_3,int end_y,int param_5);
 int DrawAmountSelector(int x,short y,int param_3,uint64_t param_4,int param_5);
+
+void unused_FUN_00204d38();

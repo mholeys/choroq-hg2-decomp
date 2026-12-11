@@ -1,4 +1,5 @@
 #include "maths/world.h"
+#include "sce/sce_vu0.h"
 
 void FUN_00208640(sceVu0FMATRIX matrix, float* arg1, float* arg2) {
     float* temp_s2;
@@ -20,19 +21,17 @@ void FUN_RotMatrixFromDirVec_maybe_002086c0(sceVu0FMATRIX matrix, sceVu0FVECTOR 
     sceVu0OuterProduct(matrix[2], *matrix, matrix[1]);
 }
 
-INCLUDE_ASM("asm.eur/nonmatchings/maths/world", FUN_YRotMaxYawHelper_maybe_00208738);
-// void FUN_YRotMaxYawHelper_maybe_00208738(sceVu0FMATRIX matrix, float yRot) {
-//     sceVu0FMATRIX rotMat;
-//     sceVu0UnitMatrix(rotMat);
-//     sceVu0RotMatrixY(rotMat, rotMat, yRot);
-//     sceVu0MulMatrix(matrix, matrix, rotMat);
-// }
+void FUN_YRotMaxYawHelper_maybe_00208738(sceVu0FMATRIX matrix, float yRot) {
+    sceVu0FMATRIX rotMat;
+    sceVu0UnitMatrix(rotMat);
+    sceVu0RotMatrixY(rotMat, rotMat, yRot);
+    sceVu0MulMatrix(matrix, matrix, rotMat);
+}
 
 
 extern RaycastFunction CourseRaycast_00208c50;
 extern RaycastFunction RaycastNormal_maybe_00207aa0;
 
-// INCLUDE_ASM("asm.eur/nonmatchings/maths/world", SetRaycastFunctionType_00208790);
 void SetRaycastFunctionType_00208790(int mode) {
     RaycastFunction* fnc;
     if (mode != 0) {

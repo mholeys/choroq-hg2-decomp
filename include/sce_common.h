@@ -1,3 +1,4 @@
+#pragma once
 // Sony
 
 // SCE int/uint

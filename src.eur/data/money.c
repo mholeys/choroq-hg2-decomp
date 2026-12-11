@@ -2,6 +2,8 @@
 
 #include "data/player_data.h"
 
+extern void sndmod_PlaySound(uint32_t sound); // 0025b2c8
+
 INCLUDE_ASM("asm.eur/nonmatchings/data/money", CheckCoinCollected_0023f750);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/money", TakeMoneyFromPlayer_0023f7b8);
