@@ -21,12 +21,12 @@ enum WindowOptionStyle {
 typedef enum WindowOptionStyle WindowOptionStyle;
 
 struct Window {
-	uint16_t startX;
-	uint16_t startY;
-	uint16_t endX;
-	uint16_t endY;
+	int16_t startX;
+	int16_t startY;
+	int16_t endX;
+	int16_t endY;
 
-	uint16_t textStartX;
+	int16_t textStartX;
 	uint8_t startOptionsAt; // 1 = start selection at option index 1, cannot select 0
 	uint8_t optionCount;
 	uint8_t unknown_0xC; // padding?
