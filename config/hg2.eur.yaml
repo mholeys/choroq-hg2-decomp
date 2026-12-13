@@ -174,14 +174,14 @@ segments:
       - [0x00012610, asm, cod/00012610] # FUN_00212610
       
       - [0x00012670, asm, menus/pause]
-      - [0x00018380, asm, car/car] # FUN_00218380 # unused but like a pause menu
+      - [0x00018380, c, car/car] # FUN_00218380 # unused but like a pause menu
       - [0x0001e5c8, asm, util/gif_helper] # FUN_0021e5c8
       - [0x0001eac8, asm, drawing/camera] # FUN_0021eac8
       - [0x000207f8, asm, drawing/world] # FUN_002207f8
 
       - [0x00022370, asm, drawing/car] # FUN_00222370
       - [0x00023e90, asm, drawing/drawing3d] # DrawShadowForObject_00223e90
-      - [0x00028308, asm, data/save] # FUN_00228308
+      - [0x00028308, c, data/save] # FUN_00228308
       
       - [0x0002b8f0, asm, world/shop] # FUN_0022b8f0
 

@@ -5,7 +5,7 @@ void task_MemoryCard_ManageSave_00228308(Task *task, GameState *gState);
 void InitialisePlayerStruct_00228c40(int playerIndex);
 void RaceRightAway_SetupPlayerData_00228f90(void);
 void init_debug_data_maybe_002290d0(void);
-void DrawPlayerSaveOverviewWindow_00229400(int player_data, undefined8 param_2, int param_3);
+void DrawPlayerSaveOverviewWindow_00229400(PlayerData* player_data, int y, int param_3);
 void task_SaveGameWarning_00229560(Task *task, GameState *gState);
 void task_Show2PlayerDataLoadedPopup_002297d8(Task *taskr, GameState *gState);
 void task_FUN_002298f8(Task *task, GameState *gState, undefined8 param_3, int *param_4, int *param_5);

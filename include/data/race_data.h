@@ -43,10 +43,10 @@ struct RacerSetup {
 typedef struct RacerSetup RacerSetup;
 
 struct RaceTownRelated {
-	uint16_t field0;
-	uint8_t field2;
-	uint8_t field3;
 	char* townName;
+	uint16_t fieldIndex;
+	uint8_t shopCount;
+	uint8_t roamingCount;
 };
 typedef struct RaceTownRelated RaceTownRelated;
 

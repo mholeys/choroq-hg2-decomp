@@ -127,9 +127,8 @@ struct PlayerData {
 
 	uint16_t townWarpUnlocks;
 
-	// uint8_t padding_x12DC;
-
-	uint8_t radio;
+	int8_t padding_x12DC;
+	int8_t radio;
 	uint16_t radioVolume;
 
 	uint16_t currentStampPage;

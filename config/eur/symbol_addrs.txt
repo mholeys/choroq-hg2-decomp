@@ -431,7 +431,7 @@ FUN_0021da78 = 0x0021da78; // type:func
 FUN_0021db68 = 0x0021db68; // type:func
 S_SetGearShiftingFunc_0021dcb8 = 0x0021dcb8; // type:func
 SetAiFunction_0021dcd8 = 0x0021dcd8; // type:func
-unused_FUN_0021dcec = 0x0021dcec; // type:func
+unused_FUN_0021dcf0 = 0x0021dcf0; // type:func
 RacingGearShiftFunction_0021dcf8 = 0x0021dcf8; // type:func
 OpenWorldGearShiftFunction_0021de30 = 0x0021de30; // type:func
 GetSomethingAlways0_0021df68 = 0x0021df68; // type:func
@@ -4674,6 +4674,7 @@ AiDrivingPaths = 0x002DBA28; // type:s32 size:128
 
 
 ufoPosition =  0x002a8260; // type:f32 size:16
+moneyBoxPostion = 0x002A8280; // type:f32 size:16
 
 PeachTownPursePosition = 0x002c62a0; // type:f32 size:16
 MyCityFlowersPosition = 0x002c62b0; // type:f32 size:16
@@ -4697,8 +4698,17 @@ GemYellowTopazPosition = 0x002c63b0; // type:f32 size:16
 GemGreenEmeraldPosition = 0x002c63c0; // type:f32 size:16
 WindmillPositions = 0x002c63d0; // type:f32 size:352
 
+DoorBoundsWorld = 0x002c2710; // type:s32 size:128
+
 // Q Rally
 QRallyTownOrder = 0x002a81e0; // type:s8 size:6
+
+// Possibly doors?
+moneyBoxFloats1 = 0x002A8F30; // type:f32 size:32
+moneyBoxFloats2 = 0x002A8F50; // type:f32 size:32
+moneyBoxFloats3 = 0x002A8F70; // type:f32 size:32
+moneyBoxFloats4 = 0x002A8F90; // type:f32 size:32
+moneyBoxFloats5 = 0x002A8Fb0; // type:f32 size:32
 
 
 // Shadow
@@ -4716,6 +4726,10 @@ ufoMoveZ1 = 0x003D5BAC; // type:f32
 ufoMoveZ2 = 0x003D5BB0; // type:f32
 ufoY = 0x003D5BB4; // type:f32
 
+// Money box
+moneyboxDefaultZ = 0x003D5BF0; // type:f32
+moneyboxZCheck0 = 0x003D5BF4; // type:f32
+moneyboxZMoveSpeed = 0x003D5BF8; // type:f32
 
 // Language menu string
 LanguagesStr = 0x0029f350; // type:u32 size:48

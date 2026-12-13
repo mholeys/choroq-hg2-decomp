@@ -3,6 +3,10 @@
 #include "common.h"
 #include "car.h"
 
+typedef uint32_t (*GearShiftingFunc)(uint32_t currentGear, int speed_maybe, int state, int16_t *gears, int rpm);
+typedef uint32_t (*AiFunc)(GameState *gState, Car *car, int param_3, long param_4);
+extern AiFunc maybe_ptrAiFunction_003d995c;
+
 undefined FUN_00218380();
 undefined FUN_00218470();
 undefined FUN_002186d0(Task * task, GameState * gState, undefined4 param_3, undefined4 param_4, undefined1 param_5);
@@ -32,12 +36,12 @@ void FUN_0021d940(GameState *gState,Car *car);
 void ClearCarFlags_0021da68(Task *task, GameState *gState);
 void FUN_0021da78(GameState *gState);
 void FUN_0021db68(GameState *gState);
-void S_SetGearShiftingFunc_0021dcb8(long param_1);
-void SetAiFunction_0021dcd8(void* param_1);
+void S_SetGearShiftingFunc_0021dcb8(int mode);
+void SetAiFunction_0021dcd8(AiFunc fn);
 void unused_FUN_0021dcec(void);
-uint32_t RacingGearShiftFunction_0021dcf8(uint32_t currentGear,int param_2,int16_t *gears,int rpm);
-uint32_t OpenWorldGearShiftFunction_0021de30(uint32_t currentGear,int param_2,uint16_t *gears,int rpm);
-void* GetSomethingAlways0_0021df68(void);
+uint32_t RacingGearShiftFunction_0021dcf8(uint32_t currentGear, int param_2, int16_t *gears, int rpm);
+uint32_t OpenWorldGearShiftFunction_0021de30(uint32_t currentGear, int param_2, int16_t *gears, int rpm);
+AiFunc* GetSomethingAlways0_0021df68(void);
 
 float GetSpeedInKMh_maybe_0021e208(float* vec);
 void load_quadword_VU0_0021e300(float *param_1);
