@@ -99,7 +99,7 @@ struct PlayerData {
 	//uint32_t ownedMeters[5];
 	//uint32_t ownedCollectables[5];
 
-	BodyColour carColours[159];
+	int carColours[159];
 
 	uint16_t pad_xFEC;
 	uint16_t pad_xFEE;
@@ -127,14 +127,14 @@ struct PlayerData {
 
 	uint16_t townWarpUnlocks;
 
-	int8_t padding_x12DC;
+	int8_t padding_x12DC; // Town related
 	int8_t radio;
 	uint16_t radioVolume;
 
 	uint16_t currentStampPage;
 	uint16_t currentStampPicture;
 
-	// uint32_t padding_x12E4;
+	uint32_t padding_x12E4;
 
 	uint16_t settingsAcceleration;
 	uint16_t settingsBrake;
@@ -142,12 +142,13 @@ struct PlayerData {
 	uint16_t settingsJetFire;
 	uint16_t settingsWingUp;
 	uint16_t settingsWingDown;
-	uint16_t settingsHornLights;
+	uint16_t settingsHorn;
 	uint16_t settingsChangeView;
+    uint16_t settingsLights;
 	uint16_t settingsNavigator;
 
 	// Other unknown large block
-	uint8_t unknown_block_12FA[8198];
+	uint8_t unknown_block_12FA[8192];
 
 	int32_t stampQueueSize;
 	int8_t stampQueue[8];

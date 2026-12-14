@@ -1,5 +1,6 @@
 #pragma once
 
+// For reference only, as game probably uses int
 struct BodyColour {
 	uint8_t R1 : 4;
 	uint8_t G1 : 4;
@@ -13,7 +14,7 @@ typedef struct BodyColour BodyColour;
 //static_assert(sizeof(struct BodyColour) == 4, "BodyColour struct size mismatch");
 
 struct CarBodyConfig {
-	BodyColour colour; // Nibble for each component, two 
+	int colour; // Nibble for each component, two 
 	uint8_t bodyIndex; // 0 -> Q01
 	uint8_t wheelColor; // colour selector of wheel
 	uint8_t wheelIndex;

@@ -20,7 +20,7 @@ void task_FUN_0022ab58(Task *task, GameState *gState);
 void task_FUN_0022ad50(Task *task, GameState *gState);
 void task_CreateMemoryCardPopupMenu_Error_0022b0f0(Task *task, GameState *gState);
 void SetDefaultControlsConfig(PlayerData *maybeMayerDataPtr);
-void SetPlayerBody_0022b568(byte carIndex);
+void SetPlayerBody_0022b568(int carIndex);
 void SetupNewGame_PlayerData_0022b5d0(void);
 void task_OpenSaveDataCreate_0022b648(Task *task, GameState *gState);
 void task_formatMemoryCard_0022b6f8(Task *task, GameState *gState);

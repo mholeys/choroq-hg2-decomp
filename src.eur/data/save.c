@@ -10,6 +10,16 @@ extern RaceTownRelated D_002C04B0[];
 extern char D_003D6668[]; // Km
 extern u32 g_LanguageFlag;
 
+struct DefaultCarConfig {
+    char* bodyName;
+    int colour;
+    float floats[15];
+}
+typedef DefaultCarConfig;
+extern DefaultCarConfig g_DefaultBodyValues[]; // Default body configs
+
+extern char* D_002A4570[]; // "Now formatting" translated str
+extern char D_002FFF40[]; // "formatCard: Internal Error %d\n"
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_MemoryCard_ManageSave_00228308);
 
@@ -71,16 +81,80 @@ INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_FUN_0022ad50);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_CreateMemoryCardPopupMenu_Error_0022b0f0);
 
-INCLUDE_ASM("asm.eur/nonmatchings/data/save", SetDefaultControlsConfig);
+void SetDefaultControlsConfig(PlayerData* playerData) {
+    playerData->settingsAcceleration = 0x40;
+	playerData->settingsBrake = 0x80;
+	playerData->settingsReverse = 0x20;
+	playerData->settingsJetFire = 0x02;
+	playerData->settingsWingUp = 0x04;
+	playerData->settingsWingDown = 0x01;
+	playerData->settingsHorn = 0x08;
+	playerData->settingsChangeView = 0x10;
+    playerData->settingsLights = 0x08;
+	playerData->settingsNavigator = 0x100;
+}
 
-INCLUDE_ASM("asm.eur/nonmatchings/data/save", SetPlayerBody_0022b568);
+// INCLUDE_ASM("asm.eur/nonmatchings/data/save", SetPlayerBody_0022b568);
+void SetPlayerBody_0022b568(int carIndex) {
+    changesOwnedItemBits_0023ee20(0, carIndex, 0);
+    g_PlayerData->carColours[carIndex] = g_DefaultBodyValues[carIndex].colour;
+    g_PlayerData->configs[0].body.colour = g_DefaultBodyValues[carIndex].colour;
+    g_PlayerData->configs[0].body.bodyIndex = carIndex;
+    g_PlayerData->configs[0].parts.bodyIndex = carIndex;
+}
 
-INCLUDE_ASM("asm.eur/nonmatchings/data/save", SetupNewGame_PlayerData_0022b5d0);
+// INCLUDE_ASM("asm.eur/nonmatchings/data/save", SetupNewGame_PlayerData_0022b5d0);
+void SetupNewGame_PlayerData_0022b5d0(void) {
+    s32 i;
+    InitialisePlayerStruct_00228c40(0);
+    InitialisePlayerStruct_00228c40(1);
+    g_PlayerData[0].money = 1000;
+
+    for (i = 0; i < 151; i++) {
+        g_PlayerData[0].carColours[i] = g_DefaultBodyValues[i].colour;
+    }
+    g_PlayerData->configs[0].body.colour = g_DefaultBodyValues[0].colour;
+}
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_OpenSaveDataCreate_0022b648);
 
-INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_formatMemoryCard_0022b6f8);
+// INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_formatMemoryCard_0022b6f8);
 
-INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_ExitSavePopup_maybe_0022b7e0);
+void task_formatMemoryCard_0022b6f8(Task* task, GameState* gState) {
+    int command;
+    int result;
+    Task* parent;
+    s32 formatResult;
+    s32 syncResult;
+
+    DrawFramedWindow_BasedOnText_00204848(9, 8, 21, 10, 0);
+    DrawText(10, 9, D_002A4570[g_LanguageFlag], 0);
+    
+    if (task->callCount == 0) {
+        formatResult = sceMcFormat(task->parameter, 0);
+        if (formatResult != 0) {
+            printf(D_002FFF40, formatResult);
+            parent = task->parent;
+            parent->working_1 = 1;
+            parent->unknown0x4 = formatResult;
+            RemoveGameTask(task);
+        }
+    } else {
+        syncResult = sceMcSync(1, &command, &result);
+        if (syncResult == 1) {
+            task->parent->unknown0x4 = result;
+            task->parent->working_1 = syncResult;
+            RemoveGameTask(task);
+        }
+    }
+}
+
+// INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_ExitSavePopup_maybe_0022b7e0);
+void task_ExitSavePopup_maybe_0022b7e0(Task* task, GameState* gState) {
+    task->parent->unknown0x4 = 1;
+    task->parent->working_1 = 1;
+    RemoveGameTask(task);
+}
+
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_memoryCardErrorRelated_0022b808);
