@@ -25,8 +25,8 @@ void task_drawSoundMenu_002098c8(Task* task, GameState* gState) {
     
     if (task->callCount == 0)  {
         window = winman_CreateWindow(task);
-        winman_drawTextInWindow(window, D_003D6018, 0x10U);
-        winman_drawTextInWindow(window, D_003D6020, 0x10U);
+        winman_DrawTextInWindow(window, D_003D6018, 0x10U);
+        winman_DrawTextInWindow(window, D_003D6020, 0x10U);
         winman_InitCornerBoxRect(window, 8U);
         window->selectorFlag = 1;
         window->unknown_0xC = 2;

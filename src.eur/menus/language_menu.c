@@ -26,10 +26,10 @@ INCLUDE_ASM("asm.eur/nonmatchings/menus/language_menu", task_drawLanguageMainMen
 //     if (task->callCount == 0) {
 //         // Create the window, with the currently selected language version
 //         window = winman_CreateWindow(task);
-//         winman_drawTextInWindow(window, LanguagesStr[g_LanguageFlag * 3], 0x10U);
+//         winman_DrawTextInWindow(window, LanguagesStr[g_LanguageFlag * 3], 0x10U);
 //         // Assign the longest string so the window manager can allocate enough room
-//         winman_drawTextInWindow(window, LanguagesStr[7], 0x10U); 
-//         winman_drawTextInWindow(window, LanguagesStr[g_LanguageFlag * 3 + 2], 0x10U);
+//         winman_DrawTextInWindow(window, LanguagesStr[7], 0x10U); 
+//         winman_DrawTextInWindow(window, LanguagesStr[g_LanguageFlag * 3 + 2], 0x10U);
 //         // Correct the second one back to be the correct one
 //         window->options[1] = LanguagesStr[g_LanguageFlag * 3 + 1];
 //         window->selectedOption = g_LanguageFlag;

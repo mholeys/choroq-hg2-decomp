@@ -98,7 +98,7 @@ segments:
       - [0x00000800, c, drawing/drawing_common]
 
       - [0x00004d40, c, taskman/taskman]
-      - [0x00005690, c, winman/winman] # winman_drawTextInWindow_00205be8
+      - [0x00005690, c, winman/winman] # winman_DrawTextInWindow_00205be8
       
       # Possible 2nd set of drawing related fns
       - [0x00006380, asm, drawing/drawing2] # FUN_00206380
@@ -209,7 +209,7 @@ segments:
       - [0x000371b0, asm, menus/race_results] # draw_2PlayerResults_screen_002371b0
 
       - [0x0003a320, asm, menus/other] # FUN_0023a320
-      - [0x0003a958, asm, menus/dialogue] # task_menu_option_var_yes_no_0023a958
+      - [0x0003a958, c, menus/dialogue] # task_menu_option_var_yes_no_0023a958
       
       - [0x0003da88, asm, data/inventory] # GetOwnedItemsIndexAtOffset_0023da88
       - [0x0003f158, asm, data/flags] # CheckPlayerHasVisitedShop_0023f158

@@ -245,7 +245,7 @@ task_SetupRootGame = 0x00205610; // type:func
 
 // Winman/ manager
 winman_DrawWindow = 0x00205690; // type:func
-winman_drawTextInWindow = 0x00205be8; // type:func
+winman_DrawTextInWindow = 0x00205be8; // type:func
 winman_InitCornerBoxRect = 0x00205e10; // type:func
 winman_DrawCurrentWindow = 0x00205f48; // type:func
 winman_CreateWindow = 0x00205f60; // type:func

@@ -8,7 +8,7 @@
 
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawWindow);
 
-INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_drawTextInWindow);
+INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawTextInWindow);
 
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_InitCornerBoxRect);
 

@@ -16,8 +16,8 @@ struct Task {
 	uint8_t inuse;
 	uint8_t unknown0x1;
 	int16_t unknown0x2;
-	uint32_t unknown0x4;
-	int32_t callCount;
+	int32_t unknown0x4;
+	int32_t callCount; // signed
 	TaskFunc p_taskFn; // TaskFunc
 	struct Task* subTaskStack;
 	struct Task* nextTask;
