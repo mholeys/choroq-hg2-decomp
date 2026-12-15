@@ -13,6 +13,8 @@ extern void task_FadeFromBlack_00208928(Task *task, GameState *gState);
 extern uint64_t PlayItLogoGifPacket[];
 extern s32 g_DisplayMode;
 
+
+// INCLUDE_ASM("asm.eur/nonmatchings/menus/intro_menu", task_ShowPlayItImage_00209048);
 void task_ShowPlayItImage_00209048(Task* task, GameState* gState) {
     Task* parent;
 

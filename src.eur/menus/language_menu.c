@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "task.h"
+#include "taskman/taskman.h"
 #include "winman/winman.h"
 
 // Language options

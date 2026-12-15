@@ -1,14 +1,15 @@
 #include "common.h"
 
-
+#include "data/race_data.h"
 #include "data/save.h"
 #include "data/player_data.h"
+#include "data/inventory.h"
 #include "drawing/common.h"
 
 extern char* D_002A44F8[]; // List of "Player 1"/"Player2" translated strings
-extern RaceTownRelated D_002C04B0[];
 extern char D_003D6668[]; // Km
 extern u32 g_LanguageFlag;
+extern TownDefinition townDefinitions[];
 
 struct DefaultCarConfig {
     char* bodyName;
@@ -29,6 +30,7 @@ INCLUDE_ASM("asm.eur/nonmatchings/data/save", RaceRightAway_SetupPlayerData_0022
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", init_debug_data_maybe_002290d0);
 
+// INCLUDE_ASM("asm.eur/nonmatchings/data/save", DrawPlayerSaveOverviewWindow_00229400);
 void DrawPlayerSaveOverviewWindow_00229400(PlayerData* player_data, int y, int param_3) {
     s32 temp_17_2;
     char* label;
@@ -48,7 +50,7 @@ void DrawPlayerSaveOverviewWindow_00229400(PlayerData* player_data, int y, int p
         y = yAdd;
     }
     DrawText(9, y + 1, player_data->name, 0);
-    DrawText(10, y + 2, D_002C04B0[player_data->padding_x12DC].townName, 0);
+    DrawText(10, y + 2, townDefinitions[player_data->padding_x12DC].townName, 0);
     DrawNumber_00202560(250, (y * 24) + 80 + 2, player_data->metersDriven / 1000, 0);
     DrawText(12, y + 3, D_003D6668, 0);
     drawNumber_onScreen_00202258(390, (y * 12) + 40 + 1, player_data->money, 0);

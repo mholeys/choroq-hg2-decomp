@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "data/player_data.h"
+#include "data/inventory.h"
 
 uint32_t GetReceivedEmailIndex_0023fa60(byte email) {
     if (email < g_PlayerData->emailSize) {

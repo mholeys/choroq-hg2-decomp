@@ -33,29 +33,15 @@ TARGET     = $(BUILD_DIR)/$(SERIAL)-rebuilt
 CONFIG_DIR = config/$(VERSION)/
 
 BUILD_DIR = build.$(VERSION)
-#ASM_DIRS  = asm.$(VERSION) \
-#			asm.$(VERSION)/car asm.$(VERSION)/cod asm.$(VERSION)/course \
-#			asm.$(VERSION)/data asm.$(VERSION)/debug asm.$(VERSION)/display \
-#			asm.$(VERSION)/draw asm.$(VERSION)/drawing asm.$(VERSION)/gamestate \
-#			asm.$(VERSION)/loading asm.$(VERSION)/logic asm.$(VERSION)/maths \
-#			asm.$(VERSION)/menu asm.$(VERSION)/menus asm.$(VERSION)/other \
-#			asm.$(VERSION)/sound asm.$(VERSION)/task asm.$(VERSION)/unused \
-#			asm.$(VERSION)/utils \
-#			#asm.$(VERSION)/lib
+
 ASM_DIRS := $(shell find asm.$(VERSION)/ -type d -not -path "*/nonmatchings/*")
-# $(warning "$(ASM_DIRS)")
 
 BIN_DIRS  = $(shell find assets/ -type d)
 BIN_DIRS  += $(shell find assets.$(VERSION)/ -type d)
 
 SRC_DIR   = src.$(VERSION)
 
-SRC_DIRS  = $(shell find $(SRC_DIR) -type d)
-            #$(SRC_DIR) \
-            #$(SRC_DIR)/data \
-            #$(SRC_DIR)/bss \
-
-			
+SRC_DIRS  = $(shell find $(SRC_DIR) -type d)	
 
 TOOLS_DIR = tools
 
@@ -88,25 +74,12 @@ SPLAT = "$(PYTHON) -m splat"
 SHA1SUM = sha1sum
 
 CROSS        = mips-linux-gnu-
-EE           = tools/toolchain/ee-gcc29/bin/ee-
 PS2EE        = $(PS2DEV)/ee/bin/mips64r5900el-ps2-elf-
 DECOMPALS    = tools/decompals/mips-ps2-decompals-
-#DECOMPME     = tools/ee-gcc2.9-991111a/bin/ee-
 DECOMPME     = tools/ee-gcc2.96/bin/ee-
-PRODG        = tools/ee-gcc2.95.3/ee/gcc/bin/ee-
-
-# AS        = $(CROSS)as
-# AS        = mips-linux-gnu-as
-# CPP       = $(EE)cpp
-# LD        = mips-linux-gnu-ld
-# OBJCOPY   = $(EE)objcopy
-# GCC       = $(EE)gcc
-# XGCC      = $(EE)gcc
-# DVPASM    = $(EE)dvp-as
-
 
 AS       = $(DECOMPALS)as
-CPP      = $(PS2EE)cpp
+CPP      = $(DECOMPME)cpp
 GPP      = $(DECOMPME)gcc -x c++
 LD       = $(PS2EE)ld
 OBJCOPY  = $(PS2EE)objcopy
@@ -116,14 +89,6 @@ XGCC     = $(CROSS)gcc
 STRIP    = $(PS2EE)strip
 
 DVPASM   = $(AS)
-
-# $(warning "$(CROSS)")
-# $(warning "$(AS)")
-# $(warning "$(CPP)")
-# $(warning "$(LD)")
-# $(warning "$(OBJCOPY)")
-# $(warning "$(GCC)")
-
 
 ###########################################
 
@@ -139,26 +104,17 @@ CPP_FILES        = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.cpp))
 # H_FILES       = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES       = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
-# $(warning "S_FILES $(S_FILES)")
-# $(warning "DSM_FILES $(DSM_FILES)")
-# $(warning "C_FILES $(C_FILES)")
-# $(warning "BIN_FILES $(BIN_FILES)")
-
 O_FILES := $(foreach file,$(S_FILES),$(BUILD_DIR)/$(file).o) \
 		   $(foreach file,$(DSM_FILES),$(BUILD_DIR)/$(file).o) \
            $(foreach file,$(C_FILES),$(BUILD_DIR)/$(file).o) \
            $(foreach file,$(CPP_FILES),$(BUILD_DIR)/$(file).o) \
            #$(foreach file,$(BIN_FILES),$(BUILD_DIR)/$(file).o)
 		   
-# $(warning "$(O_FILES)")
 OBJ_TEST = $(shell grep -E 'build.+\.o' build.eur/$(SERIAL).ld -o)
-# $(warning "VS $(OBJ_TEST)")
 
 # Fixes .s.o into .o only, which is required by .ld created from splat
 #O_FILES := $(patsubst %.s.o, %.o, $(O_FILES))
 #O_FILES := $(patsubst %.bin.o, %.o, $(O_FILES))
-
-
 
 
 LD_SCRIPT      = $(SERIAL).ld
@@ -171,10 +127,6 @@ LDFLAGS        = $(LDFLAGS_PLAT) \
 				 -T linker_script_extra.ld
 				 
 LDFLAGS       += -Map $(TARGET).map
-
-# $(warning "LD flags $(LDFLAGS)")
-
-# -T undefined_syms.$(VERSION).txt
 
 default: all 
 

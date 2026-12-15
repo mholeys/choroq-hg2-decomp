@@ -1,15 +1,22 @@
 #include "common.h"
 
+#include "taskman/taskman.h"
 #include "world/race.h"
+
 #include "drawing/camera.h"
 #include "drawing/world.h"
+
 #include "logic/handler.h"
 #include "logic/triggers/world.h"
+
 #include "world/world_hud.h"
+
 #include "loading/loading.h"
 #include "meter/meter_common.h"
 #include "logic/coin.h"
 #include "car/car_functions.h"
+
+#include "sound/sndmod.h"
 
 // INCLUDE_ASM("asm.eur/nonmatchings/world/race", FunctionforHandllers_0020f8a0);
 void FunctionforHandllers_0020f8a0(Task* task, int state_or_selector) {

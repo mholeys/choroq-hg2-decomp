@@ -42,13 +42,13 @@ struct RacerSetup {
 };
 typedef struct RacerSetup RacerSetup;
 
-struct RaceTownRelated {
+struct TownDefinition {
 	char* townName;
 	uint16_t fieldIndex;
-	uint8_t shopCount;
-	uint8_t roamingCount;
+	int8_t shopCount;
+	int8_t roamingCount;
 };
-typedef struct RaceTownRelated RaceTownRelated;
+typedef struct TownDefinition TownDefinition;
 
 struct RacePositionRelated {
 	float x;
@@ -68,7 +68,7 @@ extern int g_RaceGameTime[];
 // Suspected Racers info, townIndex, npcIndex, pos?, 0x80 (car flags?)
 extern RacerSetup g_DAT_0182c828[];
 
-extern RaceTownRelated g_DAT_002c04b4[];
+extern TownDefinition townDefinitions[];
 
 extern RacePositionRelated* g_DAT_002c4ef0[];
 extern RacePositionRelated g_DAT_002a9c10[];

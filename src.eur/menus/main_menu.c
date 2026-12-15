@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "task.h"
+#include "taskman/taskman.h"
 #include "winman/winman.h"
 #include "menus/language_menu.h"
 #include "data/save.h"
@@ -58,7 +59,6 @@ void task_drawSoundMenu_002098c8(Task* task, GameState* gState) {
         }
     }
 }
-
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_drawSoundVolumeMainMenu_00209a38);
 

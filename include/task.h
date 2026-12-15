@@ -25,9 +25,9 @@ struct Task {
 	int parameter;
 	int working_0;
 	char working_1;
-	undefined1 working_2;
-	undefined1 working_3;
-	undefined1 working_4;
+	uint8_t working_2;
+	uint8_t working_3;
+	uint8_t working_4;
 	void* data;
 	TaskDeconstructor deconstructor; // TaskDeconstructor
 };
