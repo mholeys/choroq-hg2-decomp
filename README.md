@@ -1,6 +1,5 @@
 # Choro Q HG2 / Road Trip Adventure / Everywhere Road Trip / チョロQ HG 2 / 쵸로Q HG 2 
-Work in progress on HG2 Decompilation, very early days
-
+Work in progress on HG2 matching Decompilation
 
 ## Supported Versions
 Playstation 2 (PS2)
@@ -18,8 +17,16 @@ Playstation 2 (PS2)
 
 
 ## State
-Currently symbols/functions are being understood, and linked into the splat decomp config (config/hg2.eur.yaml)
+EU config for splat has been started (config/hg2.eur.yaml)
+Some functions and structures have been setup, and some code has been written
 
-
-## Requirementds
+## Requirements
 [`splat`](https://github.com/ethteck/splat)
+ee-gcc2.96 build 001003-1 (with maybe ee-gcc2.9-991111-01's AS, which is still uncertain)
+
+## Notice
+I have spent a considerable amount of time working on getting this far, some people might have been able to produce the same results as me, or better, in less time or with less work. I have not used any AI agents to do any work on this. I would like this to stay 100% human made, for now, I will not be taking any Ai (llm) assisted pull requests. 
+
+## Other credits
+Souzooka – Contributed their findings with some functions, and their purpose
+The ChoroQ Universe discord
