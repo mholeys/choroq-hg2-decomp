@@ -32,6 +32,8 @@ ee-gcc2.96 build 001003-1 (with maybe ee-gcc2.9-991111-01's AS, which is still u
 ## Notice
 I have spent a considerable amount of time working on getting this far, some people might have been able to produce the same results as me, or better, in less time or with less work. I have not used any AI agents to do any work on this. I would like this to stay 100% human made, for now, I will not be taking any Ai (llm) assisted pull requests. 
 
-## Other credits
-Souzooka – Contributed their findings with some functions, and their purpose
-The ChoroQ Universe discord
+### Other credits
+- Souzooka – Contributed their findings with some functions, and their purpose
+- The ChoroQ Universe discord
+- PS1/PS2 Re-Arc (Reverse Engineering, Archaeology, and Reconstruction of Code)
+- decomp.me
