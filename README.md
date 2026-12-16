@@ -16,9 +16,9 @@ Playstation 2 (PS2)
 | 쵸로Q HG 2 (PAL) (Korean)     | `SLKA_150.08` |                                          |
 
 The disks for the other two Japanese releases:
-SLPM 62355 : Whole disk is identical to SLPM_621.04
-SLPM 62761 : Whole disk is identical to SLPM_621.04
-PS3 (PS2 classic (EU)) : Whole disk is identical to SLES_513.56
+- SLPM 62355 : Whole disk is identical to SLPM_621.04
+- SLPM 62761 : Whole disk is identical to SLPM_621.04
+- PS3 (PS2 classic (EU)) : Whole disk is identical to SLES_513.56
 
 ## State
 EU config for splat has been started (config/hg2.eur.yaml)
@@ -26,6 +26,7 @@ Some functions and structures have been setup, and some code has been written
 
 ## Requirements
 [`splat`](https://github.com/ethteck/splat)
+
 ee-gcc2.96 build 001003-1 (with maybe ee-gcc2.9-991111-01's AS, which is still uncertain)
 
 ## Notice
