@@ -17,6 +17,9 @@ extern char* D_002A80A0[]; // Yes/No translated strs
 extern char* D_002A80B8[]; // Stop translated strs
 extern char* D_002A80C8[]; // is now in your team. translated strs
 
+extern char* D_002A8170[]; // Get + part types strs translated, 8 per lang
+extern char D_003D69E8[]; // "\""
+
 extern s32 g_LanguageFlag;
 
 void task_menu_option_var_yes_no_0023a958(Task* task, GameState* gState) {
@@ -146,6 +149,75 @@ INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_TeammateChangePartsMenu_
 INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_DrawTrackChoiceItem_0023b2e0);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_GivenItemPopup_0023b840);
+// void* GetEquipmentTextFunctionCaller_00244fe0(int itemType, int itemId);
+// void changesOwnedItemBits_0023ee20(int slot,uint32_t item_id,int playerIndex);
+
+// void task_GivenItemPopup_0023b840(Task* task, GameState* gState) {
+//     Task* temp_6;
+//     Window* window;
+//     uint8_t* p_Dialogue;
+//     u8 itemType;
+//     char* text;
+
+//     if (task->callCount == 0) {
+//         p_Dialogue = (uint8_t*)task->parameter;
+//         window = winman_CreateWindow(task);
+//         winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8], 0U);
+        
+//         if (p_Dialogue[0] == 0) {
+//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 1], 0x80U);
+//         } else {
+//             winman_DrawTextInWindow(window, D_003D69E8, 0x80U);
+//         }
+//         text = GetEquipmentTextFunctionCaller_00244fe0(p_Dialogue[0], p_Dialogue[1]);        
+//         winman_DrawTextInWindow(window, text, 0x80U);
+        
+//         itemType = p_Dialogue[0];
+//         switch (itemType) {
+//         case 1:
+//             // Tyres
+//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 2], 0x80U);
+//             break;
+//         case 2:
+//             // Engine
+//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 3], 0x80U);
+//             break;
+//         case 3:
+//             // Chassis
+//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 4], 0x80U);
+//             break;
+//         case 4:
+//             // Gear
+//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 5], 0x80U);
+//             break;
+//         case 5:
+//             // Steering
+//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 6], 0x80U);
+//             break;
+//         case 7:
+//             // Wheels
+//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 7], 0x80U);
+//             break;
+//         default:
+//             // Just show "
+//             winman_DrawTextInWindow(window, D_003D69E8, 0x80U);
+//             break;
+//         }
+//         changesOwnedItemBits_0023ee20((s32) p_Dialogue[0], (u32) p_Dialogue[1], 0);
+//         sndmod_sddrSongData_Fixed3_0_0025b3e8();
+//         sndmod_PlaySound(0x302U);
+//         return;
+//     }
+//     if (winman_DrawCurrentWindow((Window* ) task->data, gState) == 0) {
+//         return;
+//     }
+//     sndmod_PlaySound(0x1AU);
+//     task->parent->unknown0x4 = ((uint8_t*)task->parameter)[2];
+//     task->parent->working_1 = 1;
+//     RemoveGameTask(task);
+//     sndmod_sddrSongData_Fixed6_0_0025b448();
+// }
+
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_DrivingMileagePaidPopup_0023bad0);
 
@@ -176,7 +248,35 @@ void task_PopupCenterWarning_0023d660(Task* task, GameState* gState) {
     }
 }
 
-INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_YesNoOtherOption_Menu_0023d6e8);
+// INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_YesNoOtherOption_Menu_0023d6e8);
+void task_YesNoOtherOption_Menu_0023d6e8(Task* task, GameState* gState) {
+    Task* parent;
+    Window* window;
+    s32 result;
+
+    if (task->callCount == 0) {
+        window = winman_CreateWindow(task);
+        winman_DrawTextInWindow(window, (s8* ) task->parameter, 0U);
+        winman_DrawTextInWindow(window, D_002A80A0[g_LanguageFlag * 2], 0x10U);
+        winman_DrawTextInWindow(window, D_002A80A0[g_LanguageFlag * 2 + 1], 0x10U);
+        if (((uint8_t*)&gState->frameConf)[2] & 2) {
+            window->unknown_0xC = 2;
+        }
+    } else {
+        window = task->data;
+        result = winman_DrawCurrentWindow(window, gState);
+        if (result != 0) {
+            if (result == -1) {
+                window->selectedOption = 1;
+            }
+            parent = task->parent;
+            parent->unknown0x4 = window->selectedOption;
+            parent->working_1 = 1;
+            RemoveGameTask(task);
+        }
+    }
+}
+
 
 // INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_DialogueYesNoMenu_0023d7f0);
 void task_DialogueYesNoMenu_0023d7f0(Task* task, GameState* gState) {

@@ -206,7 +206,7 @@ segments:
       - [0x000364d8, asm, menus/hud_initialisers] # A00_InitialiseExtraBuffer_002364d8
 
 
-      - [0x000371b0, asm, menus/race_results] # draw_2PlayerResults_screen_002371b0
+      - [0x000371b0, c, menus/race_results] # draw_2PlayerResults_screen_002371b0
 
       - [0x0003a320, asm, menus/other] # FUN_0023a320
       - [0x0003a958, c, menus/dialogue] # task_menu_option_var_yes_no_0023a958

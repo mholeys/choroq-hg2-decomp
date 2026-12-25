@@ -21,7 +21,7 @@ struct Car {
 	int position[4];
 	sceVu0FMATRIX m0xb0;
 	sceVu0FVECTOR velocity;
-	sceVu0FVECTOR unknown_0x100;
+	sceVu0FVECTOR lastVelocity;
 	sceVu0FVECTOR collisionCenter;
 	sceVu0FVECTOR collision0;
 	sceVu0FVECTOR collision1;
@@ -70,7 +70,15 @@ struct Car {
 	
 	uint8_t unknown_0x1fe;
 	uint8_t currentGear;
-	int8_t brakingData[20];
+	int16_t* brakingData;
+	int drivenDistance;
+    int16_t unknown_0x208;
+    int16_t unknown_0x20A;
+    int16_t unknown_0x20C;
+    int16_t unknown_0x20E;
+    int16_t unknown_0x210;
+    int16_t unknown_0x212;
+
 	uint32_t enginePowerData;
 	uint32_t weight;
 
@@ -84,7 +92,8 @@ struct Car {
 	uint16_t wingUpDown; // 1, 0, 0xFF
 	uint8_t hornSoundEffect;
 	uint8_t unknown_0x246;
-	uint16_t racePosition;
+	uint8_t racePositionA;
+	uint8_t racePositionB;
 	uint16_t wongWayTimer;
 	uint16_t raceProgressA;
 	uint16_t raceProgressB;

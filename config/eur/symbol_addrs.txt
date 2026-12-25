@@ -4671,13 +4671,18 @@ D_00357EF0 = 0x00357EF0; // type:asciz
 // player2_name = 0x018289f0;  // type:asciz size:12
 
 
+// Might be bigger
+raceDefinitions = 0x002BFE48; // type:s8 size:560 
 
 AiDrivingPaths = 0x002DBA28; // type:s32 size:128
 
+// eng, fre, ger, 5 each [3][5] C, B, A, GP, special
+licenceRankLabels = 0x002A5340; // type:s32 size:64
 
 ufoPosition =  0x002a8260; // type:f32 size:16
 moneyBoxPostion = 0x002A8280; // type:f32 size:16
 
+raceNames = 0x002C0410; // type:u8 size:160
 townDefinitions = 0x002C04B0; // type:u8 size:256
 
 PeachTownPursePosition = 0x002c62a0; // type:f32 size:16
