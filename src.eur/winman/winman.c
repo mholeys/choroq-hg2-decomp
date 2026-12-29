@@ -10,7 +10,45 @@ INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawWindow);
 
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawTextInWindow);
 
-INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_InitCornerBoxRect);
+// INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_InitCornerBoxRect);
+void winman_InitCornerBoxRect(Window* window, int style) {
+    s32 temp_3;
+    s32 temp_5;
+    s32 var_2;
+    u16 endX;
+    
+    temp_3 = style & 3;
+    
+    switch (temp_3) {
+    case 0:
+        window->startX = 0x140 - (window->endX / 2);
+        break;
+    case 1:
+        var_2 = 0x34;
+        goto block_15;
+    case 2:
+        var_2 = 0x24C - (u16)window->endX;
+block_15:
+        window->startX = var_2;
+        break;
+    }
+    
+    temp_5 = style & 0xC;
+    switch (temp_5) {
+    case 0:
+        window->startY = 0x70 - window->endY / 2;
+        break;
+    case 4:
+        window->startY = 0x18;
+        break;
+    case 8:
+        window->startY = 0xA8 - window->endY / 2;
+        if ((window->startY + window->endY) >= 0xD9) {
+            window->startY = 0xD8 - window->endY;
+        }
+        break;
+    }
+}
 
 int winman_DrawCurrentWindow(Window *window, GameState *gState) {
     return winman_DrawWindow(window, gState, 0);
@@ -68,4 +106,14 @@ void FUN_00206288(Window* window, s32 style) {
 }
 
 
-INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", GetWidthOfRow);
+// INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", GetWidthOfRow);
+int GetWidthOfRow(Window* window, int optionIndex) {
+    int width = 0;
+    if (!(window->optionStyle[optionIndex] & 0x40)) {
+        width = GetWidthOfText(window->options[optionIndex]);
+    }
+    if (window->optionStyle[optionIndex] & TEXT_UNWRAP) {
+        return width + GetWidthOfRow(window, optionIndex - 1);
+    }
+    return width;
+}

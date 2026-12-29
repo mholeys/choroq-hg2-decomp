@@ -49,7 +49,7 @@ extern Window g_WindowStack[WINMAN_WINSTACK_SIZE];
 
 int winman_DrawWindow(Window* window, GameState* gState, int param3);
 void winman_DrawTextInWindow(Window* window, char* text, uint8_t style);
-void winman_InitCornerBoxRect(Window* window, uint32_t param2);
+void winman_InitCornerBoxRect(Window* window, int style);
 int winman_DrawCurrentWindow(Window* window, GameState* gState);
 Window* winman_CreateWindow(Task* task);
 void winman_FUN_00206040(Window* window, uint32_t param2);
