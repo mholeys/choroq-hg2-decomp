@@ -1,5 +1,6 @@
 #include "common.h"
 
+#include "data/race.h"
 #include "data/player_data.h"
 
 int HasPlayerBeatenNpcInRace(int townIndex, int shopIndex) {
