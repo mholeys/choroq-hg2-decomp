@@ -426,7 +426,7 @@ segments:
       - [0x0005f580, asm, logic/world/f220_beach] # handle220PalmTreeLeaves_fn_0025f580
       - [0x0005f788, asm, logic/world/f221_beach] # handle221_palm_tree_leaves_fn_0025f788
       - [0x0005f990, asm, logic/world/common] # FUN_0025f990
-      - [0x0005fc30, asm, logic/world/f113_fiju_city] # handleFuji_OtomiObj_related_0025fc30
+      - [0x0005fc30, c, logic/world/f113_fiju_city] # handleFuji_OtomiObj_related_0025fc30
       - [0x0005fc90, asm, logic/world/f111_ufo] # handleUfoObjRelated_0025fc90
       - [0x0005fd40, c, logic/world/f211_bridge] # Handle211Objects_0025fd40
       - [0x0005fe50, c, logic/world/f202_temple] # Handle202Objects_0025fe50
@@ -469,19 +469,19 @@ segments:
       
       - [0x000678d0, asm, cod/000678d0] # FUN_002678d0
       # book related?
-      - [0x00067970, asm, menus/book] # draw_book_page_turn_00267970
+      - [0x00067970, c, menus/book] # draw_book_page_turn_00267970
       #- [0x00067c10, asm, menus/book] # FUN_00267c10
       #- [0x00067d48, asm, menus/book] # FUN_00267d48
       #- [0x00067ed8, asm, menus/book] # FUN_00267ed8
-      - [0x00068198, asm, menus/stamp] # FUN_TriggerStampUnlocked_00268198
+      # - [0x00068198, asm, menus/stamp] # FUN_TriggerStampUnlocked_00268198
 
       #- [0x00068770, asm, menu/book] # menu_stamp_note_00268770
       # Quick pic/petitphoto book
-      - [0x00068c28, asm, menus/quickpic_book] # menu_quick_pic_00268c28
+      # - [0x00068c28, asm, menus/quickpic_book] # menu_quick_pic_00268c28
       #- [0x00068d38, asm, menus/quickpic_book] # menu_quick_pic_book_draw_1page_00268d38
       #- [0x000691f8, asm, menus/quickpic_book] # menu_quickpic_book_002691f8
       # Result notebook
-      - [0x000697b8, asm, menus/result_book] # FUN_002697b8
+      # - [0x000697b8, asm, menus/result_book] # FUN_002697b8
       #- [0x00069988, asm, menus/result_book] # FUN_00269988
       #- [0x00069ad0, asm, menus/result_book] # FUN_00269ad0
       #- [0x00069c18, asm, menus/result_book] # FUN_00269c18

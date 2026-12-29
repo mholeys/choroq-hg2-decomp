@@ -34,18 +34,22 @@ enum PlayerOwnedItemSlots {
 struct PlayerData {
 	CarConfig configs[3];
 	QuickPicConfig quickPicPhotoConfig[100];
-	uint32_t quickPicFlags[4];
-	uint32_t stampsCompleted[4];
-	uint32_t stampsRevealed[4];
-	uint64_t diaglogeFlags;
-	uint64_t raceFlags;
-	uint32_t coinsCollected[4]; // 1 is visible, 0 is collected
-	uint32_t unknown_x554;
-	uint64_t racerBeatenFlags[7];
-	// uint8_t unknown_x590; // padding
-    // uint8_t unknown_x591;
-    // uint8_t unknown_x592;
-	uint32_t unknown_x598[4];
+	uint64_t quickPicFlags[2] __attribute__((packed));
+	uint64_t stampsCompleted[2] __attribute__((packed));
+	uint64_t stampsRevealed[2] __attribute__((packed));
+	uint64_t dialogueFlags __attribute__((packed));
+	uint64_t raceFlags __attribute__((packed));
+	uint32_t coinsCollected[4] __attribute__((packed)); // 1 is visible, 0 is collected
+	// uint32_t unknown_x554;
+	int64_t racerBeatenFlags[7];
+	
+	int32_t unknown_x590;
+	int32_t unknown_x594;
+	int32_t unknown_x598;
+	int32_t unknown_x59C;
+	int32_t unknown_x5A0;
+	int32_t unknown_x5A4;
+
 	byte emails[128];
 	int emailSize;
 	char name[10];
