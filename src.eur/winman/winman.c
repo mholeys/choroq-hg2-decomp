@@ -10,7 +10,6 @@ INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawWindow);
 
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawTextInWindow);
 
-// INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_InitCornerBoxRect);
 void winman_InitCornerBoxRect(Window* window, int style) {
     s32 temp_3;
     s32 temp_5;
@@ -105,8 +104,6 @@ void FUN_00206288(Window* window, s32 style) {
     }
 }
 
-
-// INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", GetWidthOfRow);
 int GetWidthOfRow(Window* window, int optionIndex) {
     int width = 0;
     if (!(window->optionStyle[optionIndex] & 0x40)) {

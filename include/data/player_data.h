@@ -82,7 +82,8 @@ struct PlayerData {
 	QuickRaceResult quickRaceResults[8];
 
 	// Unknown, might be shop related, like have visited or flags (quest?)
-	uint8_t unknown_xBD8[88];
+	uint32_t visitedShopFlags[9];
+    uint32_t unknown_xBD8[13];
 
 	// Owned items
 	uint32_t ownedParts[16][5];
