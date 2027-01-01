@@ -1,6 +1,7 @@
 #pragma once 
 
 #include "common.h"
+#include "sce_common.h"
 #include "drawing/camera.h"
 #include "task.h"
 
@@ -16,7 +17,7 @@ void DrawWorldChunkRelated_type1_00221860(Task *task, GameState *gState);
 void DrawCourseChunkRelated_type_2_00221a48(Task *task, GameState *gState);
 void DrawCourseChunkRelated_type_default_00221c68(Task *task, GameState *gState);
 void DrawCourseChunkRelated_type_3_00221f30(Task *task, GameState *gState);
-uint32_t FUN_002221c8(GameState *gState,uint32_t regionIndex);
-bool CalculateBlockPosition_002221f8(float *destination,vector3 *local_position,int regionIndexPartA);
+uint32_t FUN_002221c8(GameState *gState, int regionIndex);
+char CalculateBlockPosition_002221f8(float* destination, sceVu0FVECTOR local_position, int regionIndexPartA);
 
 void task_HandleWorldDrawing_00222288(Task *task, GameState *gState);

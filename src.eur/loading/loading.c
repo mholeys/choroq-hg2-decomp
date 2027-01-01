@@ -1,6 +1,8 @@
 #include "common.h"
 
 #include "loading/loading.h"
+#include "drawing/common.h"
+#include "drawing/transition.h"
 
 extern s32 g_CurrentlyLoading;
 extern void showErrorf_00200800(char* format, ...);
@@ -133,19 +135,18 @@ void loading_CheckLoading(GameState* gState) {
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", FUN_0020ecd8);
 
-INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", ShowNowLoadingScreen_0020ede8);
-// void ShowNowLoadingScreen_0020ede8(Task* task, GameState* gState) {
-//     s32 temp_2;
+void ShowNowLoadingScreen_0020ede8(Task* task, GameState* gState) {
+    s32 temp_2;
 
-//     if (!(task->parameter & 0x100000)) {
-//         if (task->callCount < 64) {
-//             gState->flags |= 0x400000;
-//             DrawFadeToBlack_maybe_002087b0(0x06000000U);
-//         }
-//         DrawText(12, 10, NowLoadingStr[g_LanguageFlag], 0U);
-//         gState->unknown_0x44[3] = 0x80000000;
-//     }
-// }
+    if (!(task->parameter & 0x100000)) {
+        if (task->callCount < 64) {
+            gState->flags |= 0x400000;
+            DrawFadeToBlack_maybe_002087b0(0x06000000U);
+        }
+        DrawText(12, 10, NowLoadingStr[g_LanguageFlag], 0U);
+        gState->unknown_0x44[3] = 0x80000000;
+    }
+}
 
 void task_de_DataLoadingTask(void) {
     s32 temp_2;

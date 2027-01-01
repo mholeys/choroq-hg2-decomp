@@ -76,8 +76,12 @@ struct GameState {
 	uint8_t pad1_left_h;
 	uint8_t pad1_left_v;
 	int32_t unknown_0x44[4];
-	uint32_t loadedBlockIndex[4];
-	void* loadedRegionPtrs[33];
+	// uint32_t loadedBlockIndex[4];
+	// void* loadedRegionPtrs[33];
+	// void* loadedColliderPtrs[30];
+	uint32_t loadedBlockIndex[3];
+    uint32_t loadedRegionIndex[4];
+	void* loadedRegionPtrs[30];
 	void* loadedColliderPtrs[30];
 };
 typedef struct GameState GameState;
