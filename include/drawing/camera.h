@@ -1,17 +1,18 @@
 #pragma once
 
 #include "common.h"
+#include "task.h"
 #include "car.h"
 
 struct CameraObjectData {
-	sceVu0FVECTOR vec;
+	float x, y, z, w;
 	float scale;
 	short rotX;
 	short rotY;
 	short rotZ;
 	short rotW;
 	uint32_t unk3;
-};
+} __attribute__((aligned(8)));
 typedef struct CameraObjectData CameraObjectData;
 
 struct CameraStruct {

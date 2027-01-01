@@ -1,12 +1,13 @@
 #pragma once 
 
 #include "common.h"
+#include "drawing/camera.h"
 #include "task.h"
 
 void FUN_002207f8(float param_1, float param_2, float param_3, float *param_4);
 // Might be culling related
 bool FUN_00220918(undefined4 param_1, undefined4 param_2, int param_3);
-void ChangeDrivingCameraTarget_002209c8(undefined8 *param_1, int param_2);
+void ChangeDrivingCameraTarget_002209c8(CameraObjectData* dest, s32 index);
 void Draw4FieldChunks_00220a18(undefined8 param_1, GameState *gState);
 void DrawFieldBillboards_00220f10(GameState *gState);
 void CheckPositionIsLoaded_002210a0(int x, int z, Task *task, GameState *gState);
