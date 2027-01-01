@@ -170,4 +170,10 @@ INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", task_MoneyBoxTask_00242838
 
 INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", Handle_regionObjects_as_course_00242e40);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/logic/world/tasks", D_00301510);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/logic/world/tasks", D_00301528);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/logic/world/tasks", D_00301538);
+
 INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", HandleCourseActions_TextureAndObjects_00242ff0);

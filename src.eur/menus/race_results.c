@@ -9,6 +9,10 @@ extern s32 g_LanguageFlag;
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", draw_2PlayerResults_screen_002371b0);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300C90);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300CA0);
+
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", task_draw2PlayerResultsMenu_00237320);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", drawRaceResultTimePos_002376d8);
@@ -18,6 +22,32 @@ INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", GetTotalRacePrize_00237a0
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", drawRaceResult_payout_all_00237af0);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", task_drawRaceResultsMenu_normal_00237c78);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300CE0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300CF0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D00);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D10);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D20);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D30);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D40);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D50);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D60);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D70);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D80);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300D90);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300DA0);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", drawRaceResultsMenu_grandprix_4thpage_00238050);
 
@@ -34,6 +64,26 @@ INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", DrawRaceResultSummary_not
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", drawRankingMenu_race_00239070);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", setup_raceRightAway_maybe_002392b8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E00);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E10);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E20);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E30);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E40);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E50);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E60);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E70);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E80);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/race_results", D_00300E90);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", FUN_00239440);
 

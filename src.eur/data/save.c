@@ -22,6 +22,152 @@ extern DefaultCarConfig g_DefaultBodyValues[]; // Default body configs
 extern char* D_002A4570[]; // "Now formatting" translated str
 extern char D_002FFF40[]; // "formatCard: Internal Error %d\n"
 
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FED70);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FED98);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEDC8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEDF8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEE28);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEE58);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEE88);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEEB8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEEE8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEF18);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEF50);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEF70);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEFA8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEFB8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEFD0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEFE0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FEFF8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF008);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF018);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF030);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF058);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF078);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF0A8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF0D0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF0F8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF108);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF118);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF148);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF168);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF188);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF1B8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF1D8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF1F8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF220);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF238);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF260);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF278);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF290);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF2A8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF2C0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF2D8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF310);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF328);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF348);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF380);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF3B0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF3E0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF410);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF420);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF430);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF448);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF468);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF488);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF4A8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF4D8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF510);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF538);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF560);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF588);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF5B0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF5E0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF5F8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF610);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF628);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF648);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF658);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF680);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF6A0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF6B8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF6D8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF708);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF738);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FF748);
+
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_MemoryCard_ManageSave_00228308);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", InitialisePlayerStruct_00228c40);
@@ -61,17 +207,111 @@ INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_SaveGameWarning_00229560);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_Show2PlayerDataLoadedPopup_002297d8);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFAB0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFAC0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFAD0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFAE0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFAF0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFB00);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFB10);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFB30);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFB50);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFB60);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFB78);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFB98);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFBB8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFBD8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFBF8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFC10);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFC20);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFC40);
+
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_FUN_002298f8);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_FUN_00229a18);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_LoadSaveGame_maybe_00229b48);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFCD8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFCF8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFD10);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFD20);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFD40);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFD50);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFD70);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFD88);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFD98);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFDA8);
+
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_SaveGameCreate_maybe_00229d40);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_ConfirmSaveDataPopup_0022a158);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_ChooseSave_0022a358);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFE30);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFE50);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFE60);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFE80);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFE98);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFEB8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", jtbl_002FFED0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFEF8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFF08);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFF18);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFF28);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFF40);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFF60);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFF78);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFF90);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFFB0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFFD0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_002FFFF0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300000);
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_ShowBothSavesLoadedPopup_0022a560);
 
@@ -160,3 +400,44 @@ void task_ExitSavePopup_maybe_0022b7e0(Task* task, GameState* gState) {
 
 
 INCLUDE_ASM("asm.eur/nonmatchings/data/save", task_memoryCardErrorRelated_0022b808);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300058);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300070);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300090);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_003000C0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_003000E0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300100);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300118);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300130);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300160);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300180);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_003001A8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_003001D0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_003001F8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300210);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300220);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300240);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300258);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300270);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_00300288);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/data/save", D_003002B0);
+

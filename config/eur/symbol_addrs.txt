@@ -89,6 +89,8 @@ sif_SNDMOD_handle = 0x01802ac0; // type:u8 size:40
 keyboardEntryLetterPtr = 0x01804b00; // type:u32
 email_subjects_buffer = 0x1805200; // type:u8 size:5240
 
+ResultsBookBuffer = 0x01806680; // type:u8 size:39296
+
 sceDevCons = 0x018172d8; // type:u8 size:85
 DAT_scePad = 0x018174a0; // type:u32
 
@@ -1088,9 +1090,9 @@ FUN_00266e58 = 0x00266e58; // type:func
 draw_emails_window_00267038 = 0x00267038; // type:func
 unused_FUN_002678d0 = 0x002678d0; // type:func
 draw_book_page_turn_00267970 = 0x00267970; // type:func
-FUN_00267c10 = 0x00267c10; // type:func
-FUN_00267d48 = 0x00267d48; // type:func
-FUN_00267ed8 = 0x00267ed8; // type:func
+DrawBook_00267c10 = 0x00267c10; // type:func
+DrawBookStamp_00267d48 = 0x00267d48; // type:func
+DrawBookStampPage_00267ed8 = 0x00267ed8; // type:func
 FUN_TriggerStampUnlocked_00268198 = 0x00268198; // type:func
 menu_stamp_note_00268770 = 0x00268770; // type:func
 menu_quick_pic_00268c28 = 0x00268c28; // type:func

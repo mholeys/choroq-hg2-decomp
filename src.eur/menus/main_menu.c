@@ -12,6 +12,15 @@
 extern void DrawFadeToBlack_maybe_002087b0(int param_1);
 extern void task_MainMenuResultsMenu_0026ce40(Task *task, GameState *gState);
 
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD6E0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD6F0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD700);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD710);
+
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_ShowMainMenuPressStart_002093d0);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_drawVibrationMainMenu_00209638);
@@ -60,7 +69,25 @@ void task_drawSoundMenu_002098c8(Task* task, GameState* gState) {
     }
 }
 
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD7A0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD7B8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD7D0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD7E8);
+
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_drawSoundVolumeMainMenu_00209a38);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD818);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD828);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD838);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD848);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD858);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_drawMainMenuOptionsMenu_00209d30);
 
@@ -68,13 +95,72 @@ INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_DrawAdventureMenu);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_draw2PlayerMenu_0020a320);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD888);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD898);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD8A8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD8B8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD8C8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD8D8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD8E8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD8F8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD908);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD920);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD938);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD950);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD968);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD978);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD988);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD998);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD9A8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD9B8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD9C8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD9E0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FD9F0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDA00);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDA10);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDA20);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDA30);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDA40);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDA50);
+
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_drawMM_possib_0020a788);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_ShowMainMenuDemo_0020aca8);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDA98);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDAA8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDAC0);
+
 INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_MainMenuPreMenu_0020ae68);
 
-// INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_SetupPreMainMenu_0020b0d8);
 
 void task_SetupPreMainMenu_0020b0d8(Task* task, GameState* gState) {
     if (task->callCount == 0) {
@@ -95,7 +181,6 @@ void task_SetupPreMainMenu_0020b0d8(Task* task, GameState* gState) {
     }
 }
 
-// INCLUDE_ASM("asm.eur/nonmatchings/menus/main_menu", task_MainMenuResultsSaveSelect);
 void task_MainMenuResultsSaveSelect(Task* task, GameState* gState) {
     if (task->callCount == 0) {
         AddGameTask(task, task_ChooseSave_0022a358, 0U);
@@ -119,4 +204,23 @@ void task_MainMenuResultsSaveSelect(Task* task, GameState* gState) {
     RemoveGameTask(task);
 }
 
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDAF0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDAF8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDB00);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDB08);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDB10);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDB18);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDB20);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDB28);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", jtbl_002FDB30);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/main_menu", D_002FDB50);
 

@@ -76,5 +76,20 @@ void world_handling_002110e8(Task* task, GameState* gState, int reasonForStart) 
 }
 
 
-
 INCLUDE_ASM("asm.eur/nonmatchings/world/race", FUN_00211270);
+
+INCLUDE_ASM("asm.eur/nonmatchings/world/race", task_QuickRaceMenu);
+
+INCLUDE_ASM("asm.eur/nonmatchings/world/race", task_RaceRightAwayMenu);
+
+INCLUDE_ASM("asm.eur/nonmatchings/world/race", FUN_002121a8);
+
+INCLUDE_ASM("asm.eur/nonmatchings/world/race", FUN_002121f8);
+
+INCLUDE_ASM("asm.eur/nonmatchings/world/race", FUN_00212310);
+
+INCLUDE_ASM("asm.eur/nonmatchings/world/race", transition_TakePlayerToShop_maybe_002123d0);
+
+INCLUDE_ASM("asm.eur/nonmatchings/world/race", FUN_002124d0);
+
+INCLUDE_ASM("asm.eur/nonmatchings/world/race", task_ExitMainMenuCarouselMenu_00212610);

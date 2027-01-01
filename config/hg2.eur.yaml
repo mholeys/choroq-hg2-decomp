@@ -48,7 +48,7 @@ options:
   rodata_string_guesser_level: 2
   data_string_guesser_level: 2
   
-  migrate_rodata_to_functions: False
+  migrate_rodata_to_functions: True
   use_gp_rel_macro_nonmatching: False
   # for objdiff
   # make_full_disasm_for_code: True
@@ -162,18 +162,18 @@ segments:
       
       - [0x00000f8a0, c, world/race] # FunctionforHandllers_0020f8a0
             
-      - [0x00011e38, asm, task/task_quick_race_menu] # task_quick_race_menu_00211e38
+      # - [0x00011e38, asm, task/task_quick_race_menu] # task_quick_race_menu_00211e38
       
-      - [0x000121a8, asm, cod/000121a8] # FUN_002121a8 
+      # - [0x000121a8, asm, cod/000121a8] # FUN_002121a8 
       
-      - [0x000121f8, asm, unused/000121f8] # FUN_002121f8 # unused
-      - [0x00012310, asm, unused/00012310] # FUN_00212310 # unused, similar to above
-      - [0x000123d0, asm, cod/000123d0] # FUN_002123d0 similar to above
-      - [0x000124d0, asm, cod/000124d0] # FUN_002124d0 similar to above
+      # - [0x000121f8, asm, unused/000121f8] # FUN_002121f8 # unused
+      # - [0x00012310, asm, unused/00012310] # FUN_00212310 # unused, similar to above
+      # - [0x000123d0, asm, cod/000123d0] # FUN_002123d0 similar to above
+      # - [0x000124d0, asm, cod/000124d0] # FUN_002124d0 similar to above
       
-      - [0x00012610, asm, cod/00012610] # FUN_00212610
+      # - [0x00012610, asm, cod/00012610] # FUN_00212610
       
-      - [0x00012670, asm, menus/pause]
+      - [0x00012670, c, menus/pause]
       - [0x00018380, c, car/car] # FUN_00218380 # unused but like a pause menu
       - [0x0001e5c8, asm, util/gif_helper] # FUN_0021e5c8
       - [0x0001eac8, asm, drawing/camera] # FUN_0021eac8
@@ -212,7 +212,7 @@ segments:
       - [0x0003a958, c, menus/dialogue] # task_menu_option_var_yes_no_0023a958
       
       - [0x0003da88, asm, data/inventory] # GetOwnedItemsIndexAtOffset_0023da88
-      - [0x0003f158, asm, data/flags] # CheckPlayerHasVisitedShop_0023f158
+      - [0x0003f158, c, data/flags] # CheckPlayerHasVisitedShop_0023f158
       - [0x0003f5b8, asm, data/teammates] # FUN_teammate_setupRelated_0023f5b8
       - [0x0003f750, c, data/money] # CheckCoinCollected_0023f750
       - [0x0003f820, c, data/race] # HasPlayerBeatenNpcInRace 0023f820
@@ -263,30 +263,11 @@ segments:
       - [0x00043ac8, asm, logic/objects/c03]  # HandleC03_NinjaTempleRaceway_SlidingDoor_single_00243ac8
       # - [0x00043f18, asm, logic/]  # SetupC03DoorDrawingTags_00243f18
 
-      - [0x00043f98, asm, world/hud] # FUN_00243f98 world logic related
+      - [0x00043f98, c, world/hud] # FUN_00243f98 world logic related
 
-      - [0x00044fe0, asm, data/get_part_strings] # all of below
-      #- [0x00044fe0, asm, gamestate/get_equipment_text_caller] # GetEquipmentTextFunctionCaller_00244fe0
-      #- [0x00045028, asm, gamestate/get_part_tire_text] # maybeGetTireText_00245028
-      #- [0x00045050, asm, gamestate/get_part_engine_text] # maybeGetEngineText_00245050
-      #- [0x00045078, asm, gamestate/get_part_chassis_text] # maybeGetChassisText_00245078
-      #- [0x00045098, asm, gamestate/get_part_transmission_text] # maybeGetTransmissionText_00245098
-      #- [0x000450c0, asm, gamestate/get_part_steering_text] # maybeGetSteeringText_002450c0
-      #- [0x000450e0, asm, gamestate/get_part_brake_text] # maybeGetBrakeText_002450e0
-      #- [0x00045110, asm, gamestate/get_part_wheel_text] # maybeGetWheelCapText_00245110
-      #- [0x00045138, asm, gamestate/get_part_light_text] # GetLightsString_probably_00245138
-      #- [0x00045158, asm, gamestate/get_part_wing_part_text] # GetWingPartString_probably_00245158
-      #- [0x00045180, asm, gamestate/get_part_propeller_text] # GetPropllerString_probably_00245180
-      #- [0x000451a0, asm, gamestate/get_part_option_text] # GetOptionsPartString_probably_002451a0
-      #- [0x000451c8, asm, gamestate/get_part_sticker_text] # GetStickerString_probably_002451c8
-      #- [0x000451f0, asm, gamestate/get_part_horn_text] # GetHornString_probably_002451f0
-      #- [0x00045210, asm, gamestate/get_part_meter_text] # GetMeterString_probably_00245210
-      #- [0x00045238, asm, gamestate/get_garage_pattern_text] # GetGaragePatternString_probably_00245238
-      - [0x00045268, asm, cod/00045268] # FUN_00245268
-      
-      - [0x00045440, asm, gamestate/get_part_string_localised] # GetLocalisedPartStrings_00245440
-      
-      - [0x00045670, asm, cod/00045670] # FUN_00245670
+      - [0x00044fe0, asm, data/car_parts] # all of below
+      #- [0x00045670, asm, cod/00045670] # FUN_00245670
+
       - [0x000456e8, asm, cod/000456e8] # FUN_002456e8
       - [0x000457a8, asm, cod/000457a8] # FUN_002457a8
       - [0x000458c0, asm, cod/000458c0] # FUN_002458c0
@@ -413,7 +394,7 @@ segments:
       - [0x0005b9a8, asm, logic/triggers/a01_triggers] # A01_CheckPositionValid_0025b9a8
       - [0x0005bf18, asm, logic/triggers/a07_triggers] # a07_ManageFigure8Pylons_0025bf18
       
-      - [0x0005de58, asm, menus/keyboard] # draw_keyboard_0025de58
+      - [0x0005de58, asm, menus/keyboard] # DrawKeyboard_0025de58
 
       # world logic
       - [0x0005e800, asm, logic/world/f223_peach_town] # handlePeachtownRelated_0025e800
@@ -542,7 +523,17 @@ segments:
       - [0x00088000, asm, lib/libkernl]
       
 
-      - [0x00092EC0, textbin, txtbin/092EC0, linker_section: .vutext] # .vutext
+      - [0x00092EC0, textbin, vu/092EC0, linker_section: .vutext] # .vutext
+      - [0x00094d00, textbin, vu/094d00, linker_section: .vutext] # .vutext # draw car
+      - [0x00094e00, textbin, vu/094e00, linker_section: .vutext] # .vutext
+      - [0x00094f00, textbin, vu/094f00, linker_section: .vutext] # .vutext
+      - [0x00095000, textbin, vu/095000, linker_section: .vutext] # .vutext # minimap related
+      - [0x000950d0, textbin, vu/0950d0, linker_section: .vutext] # .vutext # minimap related, my label: triangle
+      - [0x000951d0, textbin, vu/skybox, linker_section: .vutext] # .vutext # skybox mesh
+      - [0x0009aa70, textbin, vu/09aa70, linker_section: .vutext] # .vutext # might be same in block as one below
+      - [0x0009d1e0, textbin, vu/09d1e0, linker_section: .vutext] # .vutext # might be same in block as one above
+      - [0x0009dbc0, textbin, vu/09dbc0, linker_section: .vutext] # .vutext
+
       - [0x0009efc0, databin, datbin/reginfo, linker_section: .reginfo] # .data
       
       - [0x0009F000, data, dat/09F000] # .data
@@ -553,24 +544,22 @@ segments:
       #- [0x0009f440, data, dat/09f440] # mainmenu
       #- [0x0009f4d0, data, dat/09f4d0] # mainmenu
       #- [0x0009f510, data, dat/09f510] 
-      - [0x0009f520, data, dat/09f520] 
-      - [0x0009f540, data, dat/09f540] 
+      - [0x0009f520, data, input/controller] 
       - [0x0009f550, data, loading/loading] 
-      - [0x0009f5b0, data, dat/09f5b0] 
       # Loading:
-      - [0x0009f5c0, data, dat/09f5c0] # init sounds
-      - [0x0009f728, data, dat/09f728] # load font
-      - [0x0009fc38, data, dat/09fc38] # car disc pos
+      # - [0x0009f5c0, data, sounds/sndmod] # init sounds? how can this be sounds, when loading either side -> can't
+      # - [0x0009f728, data, dat/09f728] # load font loading/loading?
+      # - [0x0009fc38, data, dat/09fc38] # car disc pos
       - [0x000a0828, data, dat/0a0828] # quick race
       # This might all be pause related:
-      - [0x000a0830, data, dat/0a0830] # pause menu?
-      - [0x000a0e10, data, dat/0a0e10]
-      - [0x000a0f28, data, dat/0a0f28] # pause menu?
-      - [0x000a1070, data, dat/0a1070]
+      - [0x000a0830, data, dat/0a0830] # pause menu
+      - [0x000a0e10, data, dat/0a0e10] # pause menu
+      - [0x000a0f28, data, dat/0a0f28] # pause menu
+      - [0x000a1070, data, dat/0a1070] # pause menu
       #- [0x000a1074, data, dat/0a1074] # pause menu? #wrong as ends in 4, not aligned
       #- [0x000a1084, data, dat/0a1084] #wrong as ends in 4, not aligned
       #
-      - [0x000a1dd0, data, dat/0a1dd0]
+      - [0x000a1dd0, data, car/car] # car/car
       - [0x000a1e40, data, dat/0a1e40]
       - [0x000a1e70, data, dat/0a1e70]
       - [0x000a1eb0, data, dat/0a1eb0]
@@ -718,78 +707,47 @@ segments:
       # Game/func rodata
       
       - [0x000fd098, rodata, common/main]
-      - [0x000fd1f0, rodata, drawing/drawing_common]
+      - [0x000fd1f0, .rodata, drawing/drawing_common]
       
       - [0x000fd628, rodata, ro/0fd628]
       - [0x000fd698, .rodata, taskman/taskman]
-      - [0x000fd6a8, rodata, winman/winman]
-      - [0x000fd6e0, rodata, menus/main_menu] # Main menu
-      - [0x000fdb68, rodata, ro/0fdb68]
-      - [0x000fdb70, rodata, loading/loading] # loading; big block
-      - [0x000fdec0, rodata, race/race]
+      - [0x000fd6a8, .rodata, winman/winman]
+      - [0x000fd6e0, .rodata, menus/main_menu] # Main menu
+      - [0x000fdb68, rodata, input/controller]
+      - [0x000fdb70, .rodata, loading/loading] # loading; big block
+      - [0x000fdee0, .rodata, world/race]
       
-      - [0x000fdf30, rodata, ro/0fdf30] # pause text
-      - [0x000fe730, rodata, menus/pause] # pause
+      - [0x000fdf30, .rodata, menus/pause] # pause text
+      # - [0x000fe730, .rodata, menus/pause] # pause
       
-      - [0x000fead0, rodata, car/car]
+      - [0x000fead0, .rodata, car/car]
       - [0x000fec18, rodata, drawing/world]
       - [0x000fec30, rodata, drawing/car]
       - [0x000fec90, rodata, drawing/drawing3d]
     
-      - [0x000fed70, rodata, data/save]
+      - [0x000fed70, .rodata, data/save]
 
       - [0x001002e0, rodata, world/shop]
       #- [0x00100350, rodata, ro/100350]
-      - [0x00100490, rodata, ro/100490]
+      # - [0x00100490, rodata, ro/100490]
       - [0x00100540, rodata, menus/hud_lap]
 
-      - [0x00100c90, rodata, menus/race_results]
-      - [0x00100ec0, rodata, menus/dialogue]
+      - [0x00100c90, .rodata, menus/race_results]
+      - [0x00100ec0, .rodata, menus/dialogue]
       # - [0x00100fa0, rodata, ro/100fa0]
       # - [0x00101148, rodata, ro/101148]
       # - [0x00101230, rodata, menus/dialogue]
       
       - [0x00101410, rodata, data/inventory]
 
-      - [0x001014a0, rodata, logic/world/tasks]
-      - [0x001015f0, rodata, world/hud]
+      - [0x001014a0, .rodata, logic/world/tasks]
+      - [0x001015f0, .rodata, world/hud]
       
       # this whole block might be car parts/names/desc
-      - [0x00101630, rodata, ro/101630]
-      - [0x00101638, rodata, ro/101638] # cod/00018f70
-      - [0x00101e98, rodata, ro/101e98]
-      - [0x00101ef0, rodata, ro/101ef0]
-      - [0x00101f90, rodata, ro/101f90]
-      - [0x001020b0, rodata, ro/1020b0]
-      - [0x00102118, rodata, ro/102118]
-      - [0x00102198, rodata, ro/102198]
-      #- [0x001022e0, rodata, ro/1022e0]
-      #- [0x001022e8, rodata, ro/1022e8]
-      #- [0x00102318, rodata, ro/102318]
-      #- [0x00102328, rodata, ro/102328]
-      #- [0x00102ed8, rodata, ro/102ed8]
-      #- [0x00103041, rodata, ro/103041]
-      #- [0x00103043, rodata, ro/103043]
-      #- [0x00103141, rodata, ro/103141]
-      #- [0x00103143, rodata, ro/103143]
-      #- [0x00103180, rodata, ro/103180]
-      #- [0x00103241, rodata, ro/103241]
-      #- [0x00103243, rodata, ro/103243]
-      #- [0x00103648, rodata, ro/103648]
-      #
-      ## Revew from here down, as these might be one until part names stops
-      ## new functions found too
-      #- [0x00104ba0, rodata, ro/104ba0] # Part names/strings/desc
-      #
-      - [0x00108aa0, rodata, ro/108aa0]
-      - [0x00108b58, rodata, ro/108b58]
-      - [0x00108c30, rodata, ro/108c30]
-      - [0x00109668, rodata, ro/109668]
-      - [0x0010a130, rodata, ro/10a130]
-      - [0x0010abe0, rodata, data/get_part_strings]
-      - [0x0010ac20, rodata, cod/00045268]
-      - [0x0010ac60, rodata, gamestate/get_part_string_localised]
-      - [0x0010aca0, rodata, cod/00046ca0]
+      - [0x00101630, rodata, data/car_parts]
+
+      # item carousel?
+      - [0x0010aca0, rodata, cod/00046ca0] # item carousel?
       - [0x0010acd8, rodata, ro/10acd8] # item carousel
       - [0x0010adc0, rodata, ro/10adc0] # FUN_00249638
       
@@ -801,6 +759,7 @@ segments:
       - [0x0010b338, rodata, ro/10b338]
       - [0x0010b400, rodata, ro/10b400] # two functions
       - [0x0010b558, rodata, ro/10b558] 
+
       - [0x0010b5f0, rodata, meter/normal_meter] # new functions found 24b8c0
       - [0x0010b6c0, rodata, meter/rainbow_meter] # new functions found 24c8a0
       - [0x0010b6e0, rodata, meter/space_meter] # new functions found 24cd30
@@ -811,6 +770,7 @@ segments:
       - [0x0010bc00, rodata, meter/devil_meter] # new functions found
       - [0x0010bc80, rodata, meter/digitial_meter]
       - [0x0010bd40, rodata, meter/life_meter]
+      
       - [0x0010bdc0, rodata, logic/ai/car_ai_init]
       - [0x0010bdd8, rodata, cod/00052328]
       - [0x0010be20, rodata, cod/000529f8]
@@ -828,11 +788,8 @@ segments:
       - [0x0010d1a0, rodata, logic/triggers/a07_triggers]
       
 
-      - [0x0010d7b8, rodata, ro/10d7b8]
-      - [0x0010d7d8, rodata, ro/10d7d8]
-      - [0x0010d7f8, rodata, ro/10d7f8]
-      - [0x0010d848, rodata, ro/10d848]
-      - [0x0010d8a8, rodata, ro/10d8a8]
+      - [0x0010d7b8, rodata, menus/keyboard] # DrawKeyboard_0025de58
+
       - [0x0010d900, rodata, logic/action/a16] # a16 # this seems wrong
       - [0x0010d920, rodata, logic/action/a14_curling] # a14
       - [0x0010d940, rodata, logic/action/a12_which_way_race] # a12
@@ -856,19 +813,19 @@ segments:
       - [0x0010dd60, rodata, logic/action/a15_barrel_dodging] # a15
       - [0x0010dd80, rodata, logic/action/00066e58]
       
-      - [0x0010dd98, rodata, ro/10dd98] # english email?
-      - [0x00112be8, rodata, ro/112be8] # french email?
-      - [0x00118108, rodata, menus/my_garage] # german email?
+      - [0x0010dd98, rodata, menus/my_garage] # english email?
+      # - [0x00112be8, rodata, ro/112be8] # french email?
+      # - [0x00118108, rodata, menus/my_garage] # german email?
       
-      - [0x0011d6d0, rodata, ro/11d6d0] # english stamp
-      - [0x0011e448, rodata, ro/11e448] # french stamp
-      - [0x0011f2f0, rodata, ro/11f2f0] # german stamp
+      - [0x0011d6d0, .rodata, menus/book] # english stamp
+      # - [0x0011e448, rodata, ro/11e448] # french stamp
+      # - [0x0011f2f0, rodata, ro/11f2f0] # german stamp
       
-      - [0x00120140, rodata, ro/120140] # book related
-      - [0x00120220, rodata, ro/120220] # book related
-      - [0x00120260, rodata, menus/book] # book related
-      - [0x00120320, rodata, menus/quickpic_book] # quickpic book related
-      - [0x001203d0, rodata, menus/result_book] # result notebook related
+      # - [0x00120140, rodata, ro/120140] # book related
+      # - [0x00120220, rodata, ro/120220] # book related
+      # - [0x00120260, .rodata, menus/book] # book related
+      # - [0x00120320, rodata, menus/quickpic_book] # quickpic book related
+      # - [0x001203d0, rodata, menus/result_book] # result notebook related
       - [0x00120490, rodata, cod/0006a9c8] 
       - [0x001204d0, rodata, ro/1204d0] 
       - [0x00120640, rodata, ro/120640] 
@@ -886,9 +843,9 @@ segments:
       
       - [0x001d2460, rodata, debug/debug_menu] 
 
-      - [0x001d2610, rodata, ro/1d2610]
+      # - [0x001d2610, rodata, ro/1d2610]
       
-      - [0x001d2620, rodata, ro/1d2620] #debug draw endings option
+      # - [0x001d2620, rodata, ro/1d2620] #debug draw endings option
       
       - [0x001d26f0, rodata, task/task_new_game]
       
@@ -917,6 +874,7 @@ segments:
       - [0x001d5188, rodata, lib/libkernl]
       
       - [0x001D5800, lit4, lit4/1D5800] # .lit4
+
       - [0x001D5F80, sdata, sdata/1D5F80] # Global?
       - [0x001D5F90, sdata, sdata/1D5F90] # /drawing/  button hints
       - [0x001D5FA0, sdata, sdata/1D5FA0] # menus/main_menu

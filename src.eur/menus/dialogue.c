@@ -148,75 +148,157 @@ INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_TeammateChangePartsMenu_
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_DrawTrackChoiceItem_0023b2e0);
 
-INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_GivenItemPopup_0023b840);
-// void* GetEquipmentTextFunctionCaller_00244fe0(int itemType, int itemId);
-// void changesOwnedItemBits_0023ee20(int slot,uint32_t item_id,int playerIndex);
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300EC0);
 
-// void task_GivenItemPopup_0023b840(Task* task, GameState* gState) {
-//     Task* temp_6;
-//     Window* window;
-//     uint8_t* p_Dialogue;
-//     u8 itemType;
-//     char* text;
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300EE0);
 
-//     if (task->callCount == 0) {
-//         p_Dialogue = (uint8_t*)task->parameter;
-//         window = winman_CreateWindow(task);
-//         winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8], 0U);
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300F08);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300F20);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300F38);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300F48);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300F60);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300F78);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300F88);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300FA0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300FB0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300FC0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300FD0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300FE0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00300FF8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301018);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301030);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301048);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301060);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301078);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301098);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003010B0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003010C8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003010E0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003010F8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301118);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301130);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301148);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301158);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301168);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301178);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301188);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301198);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003011A8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003011B8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003011C8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003011D8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003011E8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_003011F8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301208);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/menus/dialogue", D_00301218);
+
+// INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_GivenItemPopup_0023b840);
+void* GetEquipmentTextFunctionCaller_00244fe0(int itemType, int itemId);
+void changesOwnedItemBits_0023ee20(int slot,uint32_t item_id,int playerIndex);
+
+void task_GivenItemPopup_0023b840(Task* task, GameState* gState) {
+    Task* temp_6;
+    Window* window;
+    uint8_t* p_Dialogue;
+    u8 itemType;
+    char* text;
+
+    if (task->callCount == 0) {
+        p_Dialogue = (uint8_t*)task->parameter;
+        window = winman_CreateWindow(task);
+        winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8], 0U);
         
-//         if (p_Dialogue[0] == 0) {
-//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 1], 0x80U);
-//         } else {
-//             winman_DrawTextInWindow(window, D_003D69E8, 0x80U);
-//         }
-//         text = GetEquipmentTextFunctionCaller_00244fe0(p_Dialogue[0], p_Dialogue[1]);        
-//         winman_DrawTextInWindow(window, text, 0x80U);
+        if (p_Dialogue[0] == 0) {
+            winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 1], 0x80U);
+        } else {
+            winman_DrawTextInWindow(window, D_003D69E8, 0x80U);
+        }
+        text = GetEquipmentTextFunctionCaller_00244fe0(p_Dialogue[0], p_Dialogue[1]);        
+        winman_DrawTextInWindow(window, text, 0x80U);
         
-//         itemType = p_Dialogue[0];
-//         switch (itemType) {
-//         case 1:
-//             // Tyres
-//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 2], 0x80U);
-//             break;
-//         case 2:
-//             // Engine
-//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 3], 0x80U);
-//             break;
-//         case 3:
-//             // Chassis
-//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 4], 0x80U);
-//             break;
-//         case 4:
-//             // Gear
-//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 5], 0x80U);
-//             break;
-//         case 5:
-//             // Steering
-//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 6], 0x80U);
-//             break;
-//         case 7:
-//             // Wheels
-//             winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 7], 0x80U);
-//             break;
-//         default:
-//             // Just show "
-//             winman_DrawTextInWindow(window, D_003D69E8, 0x80U);
-//             break;
-//         }
-//         changesOwnedItemBits_0023ee20((s32) p_Dialogue[0], (u32) p_Dialogue[1], 0);
-//         sndmod_sddrSongData_Fixed3_0_0025b3e8();
-//         sndmod_PlaySound(0x302U);
-//         return;
-//     }
-//     if (winman_DrawCurrentWindow((Window* ) task->data, gState) == 0) {
-//         return;
-//     }
-//     sndmod_PlaySound(0x1AU);
-//     task->parent->unknown0x4 = ((uint8_t*)task->parameter)[2];
-//     task->parent->working_1 = 1;
-//     RemoveGameTask(task);
-//     sndmod_sddrSongData_Fixed6_0_0025b448();
-// }
+        itemType = p_Dialogue[0];
+        switch (itemType) {
+        case 1:
+            // Tyres
+            winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 2], 0x80U);
+            break;
+        case 2:
+            // Engine
+            winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 3], 0x80U);
+            break;
+        case 3:
+            // Chassis
+            winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 4], 0x80U);
+            break;
+        case 4:
+            // Gear
+            winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 5], 0x80U);
+            break;
+        case 5:
+            // Steering
+            winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 6], 0x80U);
+            break;
+        case 7:
+            // Wheels
+            winman_DrawTextInWindow(window, D_002A8170[g_LanguageFlag * 8 + 7], 0x80U);
+            break;
+        default:
+            // Just show "
+            winman_DrawTextInWindow(window, D_003D69E8, 0x80U);
+            break;
+        }
+        changesOwnedItemBits_0023ee20((s32) p_Dialogue[0], (u32) p_Dialogue[1], 0);
+        sndmod_sddrSongData_Fixed3_0_0025b3e8();
+        sndmod_PlaySound(0x302U);
+        return;
+    }
+    if (winman_DrawCurrentWindow((Window* ) task->data, gState) == 0) {
+        return;
+    }
+    sndmod_PlaySound(0x1AU);
+    task->parent->unknown0x4 = ((uint8_t*)task->parameter)[2];
+    task->parent->working_1 = 1;
+    RemoveGameTask(task);
+    sndmod_sddrSongData_Fixed6_0_0025b448();
+}
 
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/dialogue", task_DrivingMileagePaidPopup_0023bad0);

@@ -8,6 +8,8 @@
 
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawWindow);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/winman/winman", D_002FD6A8);
+
 INCLUDE_ASM("asm.eur/nonmatchings/winman/winman", winman_DrawTextInWindow);
 
 void winman_InitCornerBoxRect(Window* window, int style) {

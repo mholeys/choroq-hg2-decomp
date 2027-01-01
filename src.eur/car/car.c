@@ -24,6 +24,8 @@ INCLUDE_ASM("asm.eur/nonmatchings/car/car", PlaceCarLeavingDoor_00219160);
 
 INCLUDE_ASM("asm.eur/nonmatchings/car/car", task_SpawnCar);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/car/car", D_002FEAD0);
+
 INCLUDE_ASM("asm.eur/nonmatchings/car/car", FUN_00219d90);
 
 INCLUDE_ASM("asm.eur/nonmatchings/car/car", FUN_0021a368);

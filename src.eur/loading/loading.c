@@ -23,19 +23,39 @@ extern s32 screenshotRelated_0020e980(s32, s32);
 extern char g_CarLoadBuf[];
 extern CarBodyConfig * g_LoadedCarProperties[30];
 
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDB70);
+
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", copyCarModel_0020b8f8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDBB0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDBC8);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDBE0);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_PartsTyresWheels);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_LoadPauseAndCoin);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDC48);
+
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_ShopAndMenus);
 
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDCC0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDCD8);
+
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_LoadField);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDD00);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", jtbl_002FDD20);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_LoadCourse);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_loadCar_0020d450);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDD70);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_LoadOptions_0020d668);
 
@@ -57,6 +77,12 @@ s32 loading_LoadCarOuter2_0020d9a8(Task* task, GameState* gState) {
 }
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", loading_loadGarage_0020da58);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDDD0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDDE0);
+
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDDF8);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", task_LoadAsset);
 
@@ -136,26 +162,23 @@ void unused_ScreenshotCaller_0020f1a0(s32 arg0, s32 arg1) {
     screenshotRelated_0020e980(arg0 ^ 1, arg1);
 }
 
-
-// INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", possibleScreenShotCode_0020f1b8);
 extern s32 sceClose(s32);
 extern s32 sceOpen(s32, s32);
 extern s32 sceWrite(s32, s32, s32);
-// extern s32 screenshotRelated_0020e980(s32, s32);
-extern char D_002FDE30[];
+
 extern char D_002FDE48[];
-extern char D_002FDE60[];
-extern char D_003D60E0[];
+extern char D_002FDE60[]; // "write error!\n"
+extern char D_003D60E0[]; // "done\n"
 
 void possibleScreenShotCode_0020f1b8(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_17;
     s32 temp_2;
 
-    printf(D_002FDE30);
+    printf("Screen Save [idx:%d]\n");
     temp_17 = screenshotRelated_0020e980(arg1 ^ 1, arg2);
     temp_2 = sceOpen(arg0, 0x202);
     if (temp_2 == -1) {
-        showErrorf_00200800(D_002FDE48, arg0);
+        showErrorf_00200800("File open error %s\n", arg0);
     }
     if (sceWrite(temp_2, temp_17, 0xD2014) == -1) {
         printf(D_002FDE60);
@@ -164,6 +187,8 @@ void possibleScreenShotCode_0020f1b8(s32 arg0, s32 arg1, s32 arg2) {
     printf(D_003D60E0);
 }
 
+INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDE60);
+// v uses ^
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", AISaveToHost);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", world_loading_block_related_0020f3c0);

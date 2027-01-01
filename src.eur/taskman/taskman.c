@@ -8,6 +8,7 @@
 #include "task.h"
 #include "loading/loading.h"
 #include "sound/sndmod.h"
+#include "world/race.h"
 
 #include "menus/main_menu.h"
 void task_RootGame(Task *task, GameState *gState);
