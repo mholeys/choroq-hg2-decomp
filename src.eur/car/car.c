@@ -6,8 +6,6 @@
 
 extern GearShiftingFunc g_GearShiftingFunction;
 
-INCLUDE_ASM("asm.eur/nonmatchings/car/car", FUN_00218380);
-
 INCLUDE_ASM("asm.eur/nonmatchings/car/car", FUN_00218470);
 
 INCLUDE_ASM("asm.eur/nonmatchings/car/car", FUN_002186d0);

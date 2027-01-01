@@ -133,17 +133,17 @@ segments:
       
       #- [0x00008790, asm, cod/00008790] # SetRaycastFunctionType_00208790
 
-      - [0x000087b0, asm, cod/000087b0] # DrawFadeToBlack_maybe_002087b0
-      - [0x000087d8, asm, cod/000087d8] # DrawBadAfterimageFilter called in main
+      - [0x000087b0, asm, drawing/transition] # DrawFadeToBlack_maybe_002087b0
+      # - [0x000087d8, asm, cod/000087d8] # DrawBadAfterimageFilter called in main
       
-      - [0x00008888, asm, cod/00008888] 
-      - [0x000088e0, asm, cod/000088e0] 
+      # - [0x00008888, asm, cod/00008888] 000087b0
+      # - [0x000088e0, asm, cod/000088e0] 
       
-      - [0x00008928, asm, cod/00008928] # task_FadeFromBlack_00208928
-      - [0x00008990, asm, cod/00008990] # task_FadeBetweenEndingScenes_00208990
-      - [0x00008a10, asm, cod/00008a10] # unused?
+      # - [0x00008928, asm, cod/00008928] # task_FadeFromBlack_00208928
+      # - [0x00008990, asm, cod/00008990] # task_FadeBetweenEndingScenes_00208990
+      # - [0x00008a10, asm, cod/00008a10] # unused?
       
-      - [0x00008a78, asm, cod/00008a78] # Called by change part? plays sound
+      # - [0x00008a78, asm, cod/00008a78] # Called by change part? plays sound
       
       - [0x00008ae0, asm, unused/00008ae0] # unused? 
       
@@ -174,7 +174,7 @@ segments:
       # - [0x00012610, asm, cod/00012610] # FUN_00212610
       
       - [0x00012670, c, menus/pause]
-      - [0x00018380, c, car/car] # FUN_00218380 # unused but like a pause menu
+      - [0x00018470, c, car/car] # FUN_00218380 # unused but like a pause menu
       - [0x0001e5c8, asm, util/gif_helper] # FUN_0021e5c8
       - [0x0001eac8, asm, drawing/camera] # FUN_0021eac8
       - [0x000207f8, asm, drawing/world] # FUN_002207f8
@@ -538,7 +538,7 @@ segments:
       
       - [0x0009F000, data, dat/09F000] # .data
       - [0x0009f060, data, drawing/drawing_common] 
-      - [0x0009f0c0, data, cod/000087d8] 
+      - [0x0009f0c0, data, drawing/transition] 
       - [0x0009f350, data, menus/language_menu] # mainmenu
       - [0x0009f380, data, menus/main_menu]
       #- [0x0009f440, data, dat/09f440] # mainmenu

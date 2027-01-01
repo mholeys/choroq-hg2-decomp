@@ -1,5 +1,7 @@
 #include "common.h"
 
+#include "menus/pause.h"
+
 INCLUDE_ASM("asm.eur/nonmatchings/menus/pause", menu_pause_draw_title_bar_00212670);
 
 INCLUDE_RODATA("asm.eur/nonmatchings/menus/pause", D_002FDF30);
@@ -335,3 +337,29 @@ INCLUDE_RODATA("asm.eur/nonmatchings/menus/pause", D_002FE9E8);
 INCLUDE_RODATA("asm.eur/nonmatchings/menus/pause", D_002FEA00);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/pause", task_PauseMenu);
+
+// INCLUDE_ASM("asm.eur/nonmatchings/menus/pause", FUN_00218380);
+
+void FUN_00218380(Task* task, GameState* gState) {
+    PauseStruct* pause;
+    pause = &pauseMenu_Data;
+    if (task->callCount == 0) {
+        pause_menu_open_00217fa8(task, gState, pause);
+        pause->subMenuTargetIndex = 5;
+    }
+    if (pause->subMenuIndex != pause->subMenuTargetIndex) {
+        pause->subMenuIndex = pause->subMenuTargetIndex;
+        pause->timeInPause = 0;
+        memset(&pauseMenu_Data.buf, 0, 500);
+    }
+    menu_pause_settings_00217648(task, gState, pause, (&pauseMenu_Data.sub8130));
+    if (pause->subMenuTargetIndex != 5) {
+        pause->worldState = 1;
+    }
+    pause->timeInPause += 1;
+    if (pause->worldState != 0) {
+        task->parent->unknown0x4 = -1U;
+        task->parent->working_1 = 1;
+        RemoveGameTask(task);
+    }
+}
