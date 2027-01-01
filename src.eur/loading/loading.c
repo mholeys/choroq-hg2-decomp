@@ -7,6 +7,8 @@ extern void showErrorf_00200800(char* format, ...);
 extern char D_002FDB70[]; // "EXTRA BUFF SIZE OVER! %x"
 extern u8 g_UiBuffer[];
 
+extern u32 g_RequestToLoad;
+
 extern char* NowLoadingStr[];
 extern s32 g_LanguageFlag;
 
@@ -86,7 +88,24 @@ INCLUDE_RODATA("asm.eur/nonmatchings/loading/loading", D_002FDDF8);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", task_LoadAsset);
 
-INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", task_DataLoadingRequest);
+void task_DataLoadingRequest(Task* task, GameState* gState) {
+    if (g_CurrentlyLoading == 0) {
+        g_CurrentlyLoading = 1;
+        gState->loadingMarker = 1;
+        g_LoadingState = 0;
+        g_RequestToLoad = task->parameter;
+        if ((task->parameter & 0x100000) == 0) {
+            *(u32*)& gState->flags |= 0x400000;
+        }
+        RemoveGameTask(task);
+        return;
+    }
+    if ((task->parameter & 0x100000) == 0) {
+        *(u32*)& gState->flags |= 0x400000;
+    }
+}
+
+
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", screenshotRelated_0020e980);
 
@@ -115,16 +134,15 @@ void loading_CheckLoading(GameState* gState) {
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", FUN_0020ecd8);
 
 INCLUDE_ASM("asm.eur/nonmatchings/loading/loading", ShowNowLoadingScreen_0020ede8);
-// This is matching, but the last [3] using v1 not v0?
 // void ShowNowLoadingScreen_0020ede8(Task* task, GameState* gState) {
 //     s32 temp_2;
 
 //     if (!(task->parameter & 0x100000)) {
-//         if ((s32) task->callCount < 0x40) {
+//         if (task->callCount < 64) {
 //             gState->flags |= 0x400000;
 //             DrawFadeToBlack_maybe_002087b0(0x06000000U);
 //         }
-//         DrawText(0xC, 0xA, NowLoadingStr[g_LanguageFlag], 0U);
+//         DrawText(12, 10, NowLoadingStr[g_LanguageFlag], 0U);
 //         gState->unknown_0x44[3] = 0x80000000;
 //     }
 // }
