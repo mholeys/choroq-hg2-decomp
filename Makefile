@@ -52,7 +52,8 @@ ORIGINAL_ROM := $(SERIAL).rom
 ##########################################
 # Flags
 # Almost certain -G8 as strings are often 8 -> sdata >8 -> rodata
-OPT_FLAGS      := -O2 -g3 -G8 -fshort-enums
+# -g2 / -g required to match
+OPT_FLAGS      := -O2 -g2 -G8 -fshort-enums
 LOOP_UNROLL    :=
 MIPSISET       := -fno-builtin-printf 
 
@@ -167,13 +168,23 @@ $(BUILD_DIR)/%.dsm.o: %.dsm
 	@$(DVPASM) $(DVPASMFLAGS) $< -o $@ > $*.lst
 	# $(AS) $(ASFLAGS) -o $@ $<
 
+# $(BUILD_DIR)/$(SRC_DIR)/%.c.o: $(SRC_DIR)/%.c
+# 	@$(GCC) -I include $(GCCFLAGS) -c -o $@ $<
+# 	@$(STRIP) -o $@ $@ -N dummy-symbol-name
+
 $(BUILD_DIR)/$(SRC_DIR)/%.c.o: $(SRC_DIR)/%.c
-	@$(GCC) -I include $(GCCFLAGS) -c -o $@ $<
-	@$(STRIP) -o $@ $@ -N dummy-symbol-name
+	mkdir -p $(dir $@)
+	$(GCC) -I include $(GCCFLAGS) -S -o $@.s $<
+	# Fix missing nops on COP1 processor instructions
+	python3 tools/masps2.py $@.s
+	$(GCC) $(GCCFLAGS) -c -o $@ $@.s
+    #    @$(AS) $(ASFLAGS) -o $@ $@.s
+	$(STRIP) -o $@ $@ -N dummy-symbol-name
 	
 $(BUILD_DIR)/$(SRC_DIR)/%.cpp.o: $(SRC_DIR)/%.cpp
 	@$(GPP) -I include $(GCCFLAGS) -c -o $@ $<
 	@$(STRIP) -o $@ $@ -N dummy-symbol-name
+	
 $(BUILD_DIR)/%.s.o: %.s
 	@printf "$@ as $<\n"
 	@$(AS) $(ASFLAGS) -o $@ $<

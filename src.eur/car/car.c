@@ -54,6 +54,7 @@ INCLUDE_ASM("asm.eur/nonmatchings/car/car", FUN_0021d550);
 
 INCLUDE_ASM("asm.eur/nonmatchings/car/car", UpdateCarDrawingPosition_ForDrawing_0021d5d8);
 // extern f32 D_003D5924; // 20971.52f in .lit4
+// lit4 issue
 // void UpdateCarDrawingPosition_ForDrawing_0021d5d8(float* carDrawingPosition, int* carWorldPosition, int param_3, int param_4) {
 //     int x;
 //     int y;

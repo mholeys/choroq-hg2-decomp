@@ -98,7 +98,7 @@ struct Car {
 	uint16_t raceProgressA;
 	uint16_t raceProgressB;
 
-	uint8_t unknown_0x24c[36];
+	uint8_t unknown_0x24c[26];
 };
 typedef struct Car Car;
 

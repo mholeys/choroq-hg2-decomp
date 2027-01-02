@@ -47,8 +47,6 @@ void task_ShowPlayItImage_00209048(Task* task, GameState* gState) {
     }
 }
 
-
-INCLUDE_ASM("asm.eur/nonmatchings/menus/intro_menu", task_ShowTakara3DLogo_002091b8);
 extern sceVu0FMATRIX LightingMatrixMaybe;
 extern CameraObjectData TakaraCamObjData;
 extern byte TakaraLogoGifSpace[];
@@ -70,48 +68,48 @@ extern void SetupDrawObject_002279a0(sceVu0FVECTOR tintColour, sceVu0FVECTOR par
 extern void ChangeObjectRenderPosition_inVU1_00227aa0(sceVu0FMATRIX matrix);
 extern void DrawObject_viaVU1_possibly_00227fd0(void* memoryAddrOfDrawingData);
 
-// void task_ShowTakara3DLogo_002091b8(Task* task, GameState* gState) {
-//     sceVu0FMATRIX matrix;
-//     void* obj;
-//     CameraStruct* camera;
-//     camera = &g_Camera;
-//     if (task->callCount != 0 && (task->working_2 == 0 && (u8) gState->loadingMarker == 0)) {
-//         // if () {
-//             task->working_2 = 1;
-//             AddGameTask(task, task_DataLoadingRequest, 0x310000U);
-//             TakaraCamObjData.rotX = 0x1C00;
-//             TakaraCamObjData.rotY = 0x1100;
-//             sndmod_PlaySound(0x328U);
-//         // }
-//     }
-//     if (task->working_2 == 1) {
-//         task->unknown0x2 = (u16) task->unknown0x2 + 1;
-//         SetupLightingMatrix_00226718(1, 0);
-//         sceVu0UnitMatrix(matrix);
+void task_ShowTakara3DLogo_002091b8(Task* task, GameState* gState) {
+    sceVu0FMATRIX matrix;
+    void* obj;
+    CameraStruct* camera;
+    camera = &g_Camera;
+    if (task->callCount != 0 && (task->working_2 == 0 && (u8) gState->loadingMarker == 0)) {
+        // if () {
+            task->working_2 = 1;
+            AddGameTask(task, task_DataLoadingRequest, 0x310000U);
+            TakaraCamObjData.rotX = 0x1C00;
+            TakaraCamObjData.rotY = 0x1100;
+            sndmod_PlaySound(0x328U);
+        // }
+    }
+    if (task->working_2 == 1) {
+        task->unknown0x2 = (u16) task->unknown0x2 + 1;
+        SetupLightingMatrix_00226718(1, 0);
+        sceVu0UnitMatrix(matrix);
 
-//         if (task->unknown0x2 < 0x41) {
-//             TakaraCamObjData.scale = ((f32) (0x40 - task->unknown0x2) * TakaraLogoScaleSpeed) + TakaraLogoScaler;
-//         } else if (task->unknown0x2 < 0x81) {
-//             TakaraCamObjData.rotX = (0x80 - task->unknown0x2) * 0x70;
-//             TakaraCamObjData.rotY = (0x80 - task->unknown0x2) * 0x44;
-//         }
-//         SetDrawScale_3DObjOnScreen_maybe_002207e8(2048.0f, 2048.0f);
-//         FUN_CameraFunction_00220458(camera, &TakaraCamObjData, &matrix, &matrix);
-//         FUN_00227128(camera->v4_180);
-//         SetCamera_VU1_00227670(camera);
-//         VuPacketRelated_00227ef8(&TakaraLogoGifSpace, 3);
-//         FUN_00227730(LightingMatrixMaybe);
-//         SetupDrawObject_002279a0(TakaraLogoTint, TakaraLogoVecZero);
-//         ChangeObjectRenderPosition_inVU1_00227aa0(matrix);
-//         obj = *g_loadedObjectPtrs;
-//         DrawObject_viaVU1_possibly_00227fd0(obj + 0x10);
+        if (task->unknown0x2 < 0x41) {
+            TakaraCamObjData.scale = ((f32) (0x40 - task->unknown0x2) * TakaraLogoScaleSpeed) + TakaraLogoScaler;
+        } else if (task->unknown0x2 < 0x81) {
+            TakaraCamObjData.rotX = (0x80 - task->unknown0x2) * 0x70;
+            TakaraCamObjData.rotY = (0x80 - task->unknown0x2) * 0x44;
+        }
+        SetDrawScale_3DObjOnScreen_maybe_002207e8(2048.0f, 2048.0f);
+        FUN_CameraFunction_00220458(camera, &TakaraCamObjData, &matrix, &matrix);
+        FUN_00227128(camera->v4_180);
+        SetCamera_VU1_00227670(camera);
+        VuPacketRelated_00227ef8(&TakaraLogoGifSpace, 3);
+        FUN_00227730(LightingMatrixMaybe);
+        SetupDrawObject_002279a0(TakaraLogoTint, TakaraLogoVecZero);
+        ChangeObjectRenderPosition_inVU1_00227aa0(matrix);
+        obj = *g_loadedObjectPtrs;
+        DrawObject_viaVU1_possibly_00227fd0(obj + 0x10);
         
-//     }
-//     gState->unknown_0x44[3] = 0x80FCFCFC;
-//     if ((task->unknown0x2 >= 0xA5) && ((u8) gState->loadingMarker == 0)) {
-//         gState->flags |= 0x400000;
-//         task->parent->unknown0x4 = 0;
-//         task->parent->working_1 = 1;
-//         RemoveGameTask(task);
-//     }
-// }
+    }
+    gState->unknown_0x44[3] = 0x80FCFCFC;
+    if ((task->unknown0x2 >= 0xA5) && ((u8) gState->loadingMarker == 0)) {
+        gState->flags |= 0x400000;
+        task->parent->unknown0x4 = 0;
+        task->parent->working_1 = 1;
+        RemoveGameTask(task);
+    }
+}

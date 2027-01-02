@@ -2,6 +2,7 @@
 
 #include "task.h"
 #include "game_state.h"
+#include "car.h"
 
 
 extern u8 UfoState;
@@ -9,7 +10,7 @@ extern f32 ufoMoveX1;
 extern f32 ufoMoveX2;
 extern f32 ufoMoveZ1;
 extern f32 ufoMoveZ2;
-extern f32 ufoPi;
+extern f32 ufoPi; // 3.1415927
 extern vector3 ufoPosition;
 extern f32 ufoY;
 extern f32 ufoYChangeF;
@@ -26,7 +27,7 @@ extern f32 ufoZChange;
 #define UFO_STATE_FINISH 7
 
 INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", task_UfoTask_00241d88);
-// Missing nops also has an extra nop, matching otherwise
+// F1 vs F2 for z bounds check
 // void task_UfoTask_00241d88(Task* task, GameState* gState) {
 //     s32 gt;
 
@@ -96,8 +97,8 @@ INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", task_UfoTask_00241d88);
 //             }
 //         }
         
-//         ufoPosition[0] += ((task->parameter - 180) * 3.141597f) / 720.0f;
-//         ufoPosition[2] += ((task->working_0 - 180) * 3.141597f) / 720.0f;
+//         ufoPosition[0] += ((task->parameter - 180) * ufoPi) / 720.0f;
+//         ufoPosition[2] += ((task->working_0 - 180) * ufoPi) / 720.0f;
 //         if (gState->gameTime >= 161550) {
 //             UfoState = 3;
 //         }        
@@ -160,11 +161,43 @@ INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", task_UfoTask_00241d88);
 //     }
 // }
 
-
-
 INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", task_PeachTownFallingPeachTask_00242258);
 
-INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", CheckDistanceBetween_or_CheckWithin_00242740);
+struct Bounds {
+    float a[2];
+    float b[2];
+    float c[2];
+    float d[2];
+};
+typedef struct Bounds Bounds;
+
+extern Bounds moneyBoxFloats1;
+extern Bounds moneyBoxFloats2;
+extern Bounds moneyBoxFloats3;
+extern Bounds moneyBoxFloats4;
+extern Bounds moneyBoxFloats5;
+
+static inline float CrossProduct(float a[2], float b[2], float cx, float cy) {
+    return (b[1] - a[1]) * (cx - b[0]) - (b[0] - a[0]) * (cy - b[1]);
+}
+// Missing NOPs
+int CheckDistanceBetween_or_CheckWithin_00242740(Bounds* bounds, Car* car) {
+    int result = 0;
+    float* regionPosition = &car->regionPosition;
+    float x = regionPosition[0];
+    float z = regionPosition[2];
+
+    if (CrossProduct(bounds->a, bounds->b, x, z) > 0.0f) {
+        if (CrossProduct(bounds->b, bounds->c, x, z) > 0.0f) {
+            if ((CrossProduct(bounds->c, bounds->d, x, z) > 0.0f)) {
+                if ((CrossProduct(bounds->d, bounds->a, x, z) > 0.0f)) {
+                    result = 1;
+                }
+            }
+        }
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm.eur/nonmatchings/logic/world/tasks", task_MoneyBoxTask_00242838);
 

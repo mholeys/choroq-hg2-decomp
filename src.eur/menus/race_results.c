@@ -89,35 +89,33 @@ INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", FUN_00239440);
 
 INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", FUN_0023a0f0);
 
-INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", FUN_0023a148);
-// Missing nops, after c.le.s and c.lt.s
-// void FUN_0023a148(GameState* gState) {
-//     f32 var_f0;
-//     s32 var_4;
+void FUN_0023a148(GameState* gState) {
+    f32 var_f0;
+    s32 var_4;
 
-//     if (gState->unknown0x20 == 0x26) {
-//         if (g_Cars[0].racePositionA == 0) {
-//             FUN_0023f428(2);
-//         } else {
-//             FUN_0023f428(1);
-//         }
-//     }
-//     if (gState->unknown0x20 == 0x28) {
-//         if (g_Cars[0].regionPosition[1] < 280.0f && g_Cars[1].regionPosition[1] < 280.0f) {
-//             FUN_0023f428(3);
-//         }
-//         if (g_Cars[0].regionPosition[1] >= 280.0f) {
-//             if (g_Cars[1].regionPosition[1] >= 280.0f) {
-//                 if (g_Cars[0].racePositionB == 0) {
-//                     FUN_0023f428(2);
-//                     return;
-//                 }
-//                 FUN_0023f428(1);
-//                 return;
-//             }
-//         }
-//     }
-// }
+    if (gState->unknown0x20 == 0x26) {
+        if (g_Cars[0].racePositionB == 0) {
+            FUN_0023f428(2);
+        } else {
+            FUN_0023f428(1);
+        }
+    }
+    if (gState->unknown0x20 == 0x28) {
+        if (g_Cars[0].regionPosition[1] < 280.0f && g_Cars[1].regionPosition[1] < 280.0f) {
+            FUN_0023f428(3);
+        }
+        if (g_Cars[0].regionPosition[1] >= 280.0f) {
+            if (g_Cars[1].regionPosition[1] >= 280.0f) {
+                if (g_Cars[0].racePositionB == 0) {
+                    FUN_0023f428(2);
+                    return;
+                }
+                FUN_0023f428(1);
+                return;
+            }
+        }
+    }
+}
 
 
 // INCLUDE_ASM("asm.eur/nonmatchings/menus/race_results", DrawRaceCourseMenu_notebook_0023a240);
